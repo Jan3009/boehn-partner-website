@@ -1,6 +1,6 @@
 ---
 name: marktluecken-finder
-description: Systematisch Geschäftsideen und Marktlücken für Böhn & Partner finden, belegen, kritisch prüfen und als Entscheidungsvorlage präsentieren - Ziel sind wiederkehrende Umsätze von ca. 500-1.000 EUR pro Kunde und Monat (B2B), umsetzbar von zwei Gründern mit Claude. Nutzen bei "Ideen für neue Projekte", "Marktlücke", "was könnten wir verkaufen", "Nebeneinkommen aufbauen", "neues Produkt/Angebot", oder um eine konkrete Idee auf Tragfähigkeit zu prüfen.
+description: Systematisch Geschäftsideen und Marktlücken für Böhn & Partner finden, belegen, kritisch prüfen und als Entscheidungsvorlage präsentieren - Ziel sind wiederkehrende, gut verkaufbare Umsätze (B2B um 500-1.000 EUR pro Kunde und Monat, aber auch Endkunden-Produkte mit vielen kleineren Abos), umsetzbar von zwei Gründern mit Claude. Nutzen bei "Ideen für neue Projekte", "Marktlücke", "was könnten wir verkaufen", "Nebeneinkommen aufbauen", "neues Produkt/Angebot", oder um eine konkrete Idee auf Tragfähigkeit zu prüfen.
 ---
 
 # Marktlücken-Finder
@@ -29,6 +29,9 @@ bekannt (in einer Nachricht, max. 4 Fragen):
 3. Wie viel Betreuung/Service ist ok (Kundentermine, Telefon), oder soll es
    möglichst automatisch laufen?
 4. Gibt es Themen, die sie reizen oder ausdrücklich nicht?
+5. Nur Unternehmen als Kunden, oder auch Endkunden (B2C)? Standard: beides prüfen.
+   Bei B2C statt „Nutzen ≥ 3× Preis“ prüfen: Wie wird das Produkt günstig gefunden
+   (Reichweite, Suche, Social Media), und wie viele zahlende Nutzer braucht es für das Ziel?
 
 Bekannte Stärken/Kanäle, die Ideen bevorzugt nutzen sollen:
 - Direkter Zugang zu Handwerksbetrieben und regionalen Dienstleistern
