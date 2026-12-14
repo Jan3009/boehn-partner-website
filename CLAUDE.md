@@ -26,4 +26,5 @@ Infos beim Nutzer nachfragen statt anzunehmen.
 | `kaltakquise-demo` | Neue Demo bauen / bestehende überarbeiten |
 | `seiten-check` | Fehlende Bundles, Medien, Mobil-Layout vor dem Push prüfen |
 | `medien-optimieren` | Fotos/Videos/Favicons web-tauglich machen |
+| `marktluecken-finder` | Geschäftsideen finden, belegen, kritisch prüfen, präsentieren |
 | `frontend-design` | Eigenständige Designs ohne KI-Template-Look (von github.com/anthropics/skills) |
