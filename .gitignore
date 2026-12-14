@@ -1,3 +1,5 @@
-.claude/
+# Lokale Claude-Einstellungen ignorieren, Projekt-Skills aber versionieren
+.claude/*
+!.claude/skills/
 demo-vorlage/node_modules/
 demo-vorlage/.astro/
