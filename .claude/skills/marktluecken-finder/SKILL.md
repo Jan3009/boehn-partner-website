@@ -79,6 +79,13 @@ Harte Ausschlusskriterien (eins erfüllt = raus):
   keinen klaren Grund, warum Kunden wechseln sollten
 - Für zwei Leute nicht in ~8 Wochen als testbare erste Version baubar
 - Fällt unter die Ausschlüsse aus Phase 0
+- **„Hans-und-Franz-Test“ nicht bestanden**: Kann ein Laie oder Wettbewerber
+  das Kernangebot mit kostenlosen oder billigen Tools (Baukästen, Meta-Ads,
+  ChatGPT, Formulare) an einem Nachmittag nachbauen, fliegt die Idee raus –
+  auch wenn Agenturen heute Geld dafür nehmen. (Vom Nutzer am 16.12.2026 so
+  begründet, als er „Bewerbungs-Autopilot“ verworfen hat.) Es muss einen
+  echten Schutzwall geben: eigene Daten, schwierige Technik, tiefe Anbindung
+  an Branchensoftware, Netzwerkeffekt, Hardware, seltenes Fachwissen.
 
 ## Phase 3 – Bewerten
 
@@ -91,7 +98,7 @@ Verbleibende Ideen in einer Tabelle bewerten (1–5, Gewichtung in Klammern):
 | Zugang (×2) | Erreichen wir die Kunden über bestehende Kanäle? |
 | Baubarkeit (×2) | Mit Claude + 2 Personen in Wochen statt Monaten? |
 | Wiederkehrend (×2) | Natürlicher Grund für ein Monatsabo, nicht nur einmalige Leistung? |
-| Abgrenzung (×1) | Was hält Nachahmer und große Anbieter fern (Nische, Service, Daten, Beziehung)? |
+| Schutzwall (×3) | Was hält Nachahmer und große Anbieter fern (eigene Daten, Technik, Integration, Netzwerkeffekt)? Service allein zählt nicht. |
 | Risiko (×1, invers) | Haftung, Abhängigkeit von einer Plattform/API, Rechtliches |
 
 Punktzahl ist eine Entscheidungshilfe, kein Ergebnis – Ausreißer begründen.
