@@ -27,4 +27,11 @@ Infos beim Nutzer nachfragen statt anzunehmen.
 | `seiten-check` | Fehlende Bundles, Medien, Mobil-Layout vor dem Push prüfen |
 | `medien-optimieren` | Fotos/Videos/Favicons web-tauglich machen |
 | `marktluecken-finder` | Geschäftsideen finden, belegen, kritisch prüfen, präsentieren |
+| `boehn-partner-marke` | Eigene Materialien (Angebote, Präsentationen, Social Media) im CI |
 | `frontend-design` | Eigenständige Designs ohne KI-Template-Look (von github.com/anthropics/skills) |
+| `canvas-design` | Plakate, Social-Media-Grafiken als PNG/PDF (anthropics/skills) |
+| `mcp-builder` | Tools/Anbindungen an externe Dienste (MCP-Server) bauen (anthropics/skills) |
+| `webapp-testing` | Web-Apps mit Playwright testen (anthropics/skills) |
+
+Allgemeine Arbeitsweise-Skills: `systematic-debugging`, `verification-before-completion`,
+`receiving-code-review`, `doc-coauthoring` – Herkunft siehe `.claude/skills/QUELLEN.md`.

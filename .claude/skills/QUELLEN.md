@@ -7,6 +7,7 @@ Zum Aktualisieren: Repo neu klonen, Diff lesen, erst dann übernehmen.
 | Skill | Quelle | Stand |
 |---|---|---|
 | frontend-design, doc-coauthoring | github.com/anthropics/skills (Anthropic) | c82f95b, 14.12.2026 |
+| mcp-builder, webapp-testing, canvas-design | github.com/anthropics/skills (Anthropic) | c82f95b, 16.12.2026 – webapp-testing um Node-Hinweis ergänzt; das Test-Skript von mcp-builder nennt ein altes Standardmodell, beim Aufruf aktuelles Modell angeben |
 | systematic-debugging, verification-before-completion, receiving-code-review | github.com/obra/superpowers (MIT, Jesse Vincent) | 522986d, 14.12.2026 – Querverweis auf nicht installierten TDD-Skill angepasst |
 | alle übrigen | selbst geschrieben für diese Projekte | – |
 
