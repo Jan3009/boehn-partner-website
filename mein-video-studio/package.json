@@ -5,7 +5,9 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render Reel out/reel.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "voice": "node --use-env-proxy scripts/voice.mjs && node scripts/normalize.mjs",
+    "voice:check": "node scripts/voice.mjs --dry-run"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

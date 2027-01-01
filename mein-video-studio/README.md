@@ -4,15 +4,26 @@ Remotion-Projekt für Reels und TikToks von Böhn & Partner (1080 × 1920, 30 fp
 
 ```bash
 npm ci              # einmalig: Pakete installieren
+npm run voice:check # Zeichen zählen, kostenlos
+npm run voice       # Stimme erzeugen, verbraucht ElevenLabs-Credits
 npm run studio      # Vorschau im Browser
 npm run render      # Video nach out/reel.mp4 rendern
 npm run typecheck   # Code prüfen
 ```
 
-- `src/Reel.tsx`: Texte, Szenen und Szenenlängen
+- `src/script.json`: Sprechertext, Stimme und Mindestlänge jeder Szene
+- `src/Reel.tsx`: Gestaltung der Szenen
+- `src/Captions.tsx`: Untertitel
+- `styles/`: Stil-Vorlagen
 - `src/theme.ts`: Farben und Schriften
 - `public/`: Schriften, später Bilder, Clips und Ton
 - `out/`: fertige Videos (werden nicht ins Repo übernommen)
+
+Auf dem eigenen Computer erwartet `npm run voice` den Schlüssel in der
+Umgebungsvariable `ELEVENLABS_API_KEY` und Node.js ab 22.21. Ohne Stimme
+entsteht ein stummes Video.
+
+Den Ablauf für neue Videos beschreibt der Skill `video-erstellen`.
 
 Lizenz: Remotion ist für Einzelpersonen und kleine Firmen kostenlos, größere
 Firmen brauchen eine Lizenz. Bedingungen: https://www.remotion.dev/license

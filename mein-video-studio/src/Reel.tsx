@@ -1,14 +1,19 @@
-import {AbsoluteFill, Series, useCurrentFrame, useVideoConfig} from "remotion";
+import type {ComponentType} from "react";
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  Series,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import {Captions} from "./Captions";
 import {Accent, FadeUp, Headline, Scene, useProgress} from "./components";
-import {colors, FPS, fonts} from "./theme";
+import {colors, fonts} from "./theme";
+import type {TimedScene} from "./timeline";
 
-// Szenenlängen in Sekunden; die Gesamtlänge ergibt sich daraus.
-const SECONDS = {hook: 4, problem: 3, services: 4, cta: 4};
-const frames = (seconds: number) => Math.round(seconds * FPS);
-export const DURATION_IN_FRAMES = Object.values(SECONDS).reduce(
-  (sum, seconds) => sum + frames(seconds),
-  0,
-);
+export type ReelProps = {scenes: TimedScene[]};
 
 const SEARCH_TEXT = "Malerbetrieb in meiner Nähe";
 const SERVICES = [
@@ -166,7 +171,21 @@ const CallToAction = () => {
   );
 };
 
-export const Reel = () => (
+// Bild zu jeder Szenen-ID aus script.json
+const VISUALS: Record<string, ComponentType> = {
+  hook: Hook,
+  problem: Problem,
+  services: Services,
+  cta: CallToAction,
+};
+
+const getVisual = (id: string) => {
+  const Visual = VISUALS[id];
+  if (!Visual) throw new Error(`Keine Szene für „${id}“ in Reel.tsx`);
+  return Visual;
+};
+
+export const Reel = ({scenes}: ReelProps) => (
   <AbsoluteFill
     style={{
       background: `linear-gradient(165deg, ${colors.navy}, ${colors.navyDark} 70%)`,
@@ -175,18 +194,24 @@ export const Reel = () => (
     }}
   >
     <Series>
-      <Series.Sequence durationInFrames={frames(SECONDS.hook)}>
-        <Hook />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={frames(SECONDS.problem)}>
-        <Problem />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={frames(SECONDS.services)}>
-        <Services />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={frames(SECONDS.cta)}>
-        <CallToAction />
-      </Series.Sequence>
+      {scenes.map(({id, durationInFrames, words, audio}) => {
+        const Visual = getVisual(id);
+        return (
+          <Series.Sequence key={id} durationInFrames={durationInFrames}>
+            <Visual />
+            <Captions words={words} />
+            {audio ? (
+              <Sequence from={audio.delay} layout="none">
+                <Audio
+                  src={staticFile("voice/voice.mp3")}
+                  trimBefore={audio.from}
+                  trimAfter={audio.to}
+                />
+              </Sequence>
+            ) : null}
+          </Series.Sequence>
+        );
+      })}
     </Series>
   </AbsoluteFill>
 );

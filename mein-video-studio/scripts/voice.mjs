@@ -1,0 +1,63 @@
+// Erzeugt aus src/script.json die Sprachausgabe samt Wort-Zeitstempeln.
+// Jeder Lauf verbraucht ElevenLabs-Credits. Mit --dry-run nur Zeichen zählen.
+import {mkdir, readFile, writeFile} from "node:fs/promises";
+
+const root = new URL("../", import.meta.url);
+const {voice, scenes} = JSON.parse(
+  await readFile(new URL("src/script.json", root), "utf8"),
+);
+const text = scenes.map((scene) => scene.text).join(" ");
+
+console.log(`Stimme: ${voice.name}, Text: ${text.length} Zeichen`);
+if (process.argv.includes("--dry-run")) process.exit(0);
+
+// In der Claude-Cloud ergänzt der Proxy den Schlüssel. Auf dem eigenen
+// Computer kommt er aus der Umgebungsvariable, nie aus einer Datei im Repo.
+const headers = {"Content-Type": "application/json"};
+if (process.env.ELEVENLABS_API_KEY) {
+  headers["xi-api-key"] = process.env.ELEVENLABS_API_KEY;
+}
+
+const response = await fetch(
+  `https://api.elevenlabs.io/v1/text-to-speech/${voice.id}/with-timestamps?output_format=mp3_44100_128`,
+  {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      text,
+      model_id: voice.model,
+      voice_settings: {stability: 0.5, similarity_boost: 0.75},
+    }),
+    signal: AbortSignal.timeout(60_000),
+  },
+);
+if (!response.ok) {
+  throw new Error(`ElevenLabs ${response.status}: ${await response.text()}`);
+}
+
+const {audio_base64: audio, alignment} = await response.json();
+const starts = alignment.character_start_times_seconds;
+const ends = alignment.character_end_times_seconds;
+if (alignment.characters.join("") !== text) {
+  throw new Error("Zeitstempel passen nicht zum Text.");
+}
+
+let offset = 0;
+const timings = scenes.map((scene) => {
+  const words = [...scene.text.matchAll(/\S+/g)].map((match) => ({
+    text: match[0],
+    start: starts[offset + match.index],
+    end: ends[offset + match.index + match[0].length - 1],
+  }));
+  offset += scene.text.length + 1;
+  return {id: scene.id, text: scene.text, words};
+});
+
+const target = new URL("public/voice/", root);
+await mkdir(target, {recursive: true});
+await writeFile(new URL("voice.mp3", target), Buffer.from(audio, "base64"));
+await writeFile(
+  new URL("timings.json", target),
+  JSON.stringify(timings, null, 2),
+);
+console.log("Gespeichert in public/voice/");

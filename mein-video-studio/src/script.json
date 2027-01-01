@@ -1,0 +1,29 @@
+{
+  "voice": {
+    "name": "Eric",
+    "id": "cjVigY5qzO86Huf0OWal",
+    "model": "eleven_multilingual_v2"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "minSeconds": 4,
+      "text": "Bevor jemand bei dir anruft, hat er dich längst gegoogelt."
+    },
+    {
+      "id": "problem",
+      "minSeconds": 3,
+      "text": "Was er dort findet, entscheidet."
+    },
+    {
+      "id": "services",
+      "minSeconds": 4,
+      "text": "Du machst dein Handwerk. Wir den Rest."
+    },
+    {
+      "id": "cta",
+      "minSeconds": 4,
+      "text": "Böhn und Partner. Jetzt kostenloses Erstgespräch sichern."
+    }
+  ]
+}

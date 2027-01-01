@@ -44,7 +44,7 @@ export const FadeUp = ({
   );
 };
 
-/** Szene mit Rand für die Bedienelemente von TikTok und Instagram. */
+/** Szene mit Rand für Untertitel und die Bedienelemente von TikTok und Instagram. */
 export const Scene = ({
   fadeOut = true,
   children,
@@ -65,7 +65,7 @@ export const Scene = ({
   return (
     <AbsoluteFill
       style={{
-        padding: "300px 150px 470px 80px",
+        padding: "300px 150px 640px 80px",
         justifyContent: "center",
         opacity,
       }}
