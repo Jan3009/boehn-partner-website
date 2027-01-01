@@ -104,8 +104,8 @@ boom(at("ente", "Was"));
 squeak(at("ente", "Ente", 0.3, 2));
 boom(at("hammer", "Scheiß"));
 plink(at("hammer", "vorsichtig", 0.3));
-whoosh(at("hammer", "Vorschlaghammer", 0.25));
-smash(at("hammer", "Vorschlaghammer", 0.5));
+whoosh(at("hammer", "Vorschlaghammer", 0.7));
+smash(at("hammer", "Vorschlaghammer", 0.95));
 for (const t of [0, 0.25, 0.5, 0.75]) clink(at("nachbar", "frisst", t));
 cricket(at("blick", "Er"), at("blick", "Die") - at("blick", "Er"));
 squeak(at("blick", "Depp"));
@@ -127,7 +127,7 @@ const silent = [
   [at("finger", "Du"), at("paket", "Und")],
   [at("ente", "Du"), at("hammer", "Scheiß")],
   [at("hammer", "Ganz"), at("hammer", "Mit")],
-  [at("hammer", "Vorschlaghammer", 0.5), at("nachbar", "frisst")],
+  [at("hammer", "Vorschlaghammer", 0.95), at("nachbar", "frisst")],
   [at("blick", "Er"), at("wut", "Alter")],
 ];
 const C = 130.81;

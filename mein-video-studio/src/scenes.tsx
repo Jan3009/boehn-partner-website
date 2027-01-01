@@ -336,7 +336,7 @@ export const SCENES: Record<string, SceneFunction> = {
   hammer: (t, at) => {
     const careful = at("Ganz") - 0.1;
     const swingStart = at("Mit") - 0.15;
-    const smash = at("Vorschlaghammer") + 0.5;
+    const smash = at("Vorschlaghammer") + 0.95;
     if (t < swingStart) {
       const close = t > careful;
       const tremble = close ? Math.sin(t * 45) * 0.006 : Math.sin(t * 16) * 0.03;
