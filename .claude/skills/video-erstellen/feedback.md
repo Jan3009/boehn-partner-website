@@ -3,8 +3,15 @@
 Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
 
 - Länge: immer 1 Minute und 1 Sekunde (61 Sekunden), nie kürzer. Das sind beim
-  schnellen Erzählstil ungefähr 160 bis 170 Wörter.
+  aktuellen Tempo ungefähr 180 Wörter.
 - Ton: lustig, in Richtung der Stile in `mein-video-studio/styles/`, aber immer
   mit eigenen Ideen statt nacherzählter Vorlagen.
 - Thema: reine Unterhaltung. Keine Websites, kein Marketing, keine Werbung für
   Böhn & Partner, auch nicht als Schlussgag.
+- Tempo: schnell und energiegeladen, nie gemütlich. Ungefähr 180 Wörter, kaum
+  Pausen, alle 1 bis 2 Sekunden ein Schnitt oder harter Zoom, Speedlines,
+  Wutgesicht, schnelle Musik.
+- Sprache: derbe Flüche passend zum Text sind erwünscht („scheiß Nagel“, „das
+  verfickte Paket“). In den Untertiteln die härtesten mit Sternchen, damit die
+  Reichweite nicht leidet. Nie gegen Herkunft, Religion, Sexualität o. Ä.
+- Stimme: Liam mit Regieanweisungen wie [shouting] im Skript, nicht Eric.

@@ -6,7 +6,6 @@ const RATE = 44100;
 const SECONDS = 61;
 const voiceDir = new URL("../public/voice/", import.meta.url);
 const timings = JSON.parse(await readFile(new URL("timings.json", voiceDir), "utf8"));
-const startOf = Object.fromEntries(timings.map((s) => [s.id, s.words[0].start]));
 const mix = new Float32Array(RATE * SECONDS);
 
 const noise = () => Math.random() * 2 - 1;
@@ -72,51 +71,83 @@ const cricket = (at, length) => add(at, length, 0.07, (t) => sine(4300, t) * (t 
 const coin = (at) => add(at, 0.4, 0.2, (t) => (sine(1976, Math.min(t, 0.07)) * (t < 0.07 ? 1 : 0) + (t >= 0.07 ? sine(2637, t) : 0)) * Math.exp(-t * 8));
 const boom = (at) => add(at, 0.5, 0.45, (t) => sine(95 - t * 60, t) * Math.exp(-t * 9));
 
-// Szene, Sekunden ab dem ersten Wort
-const at = (scene, offset) => startOf[scene] + offset;
-for (let i = 1; i < 4; i++) tap(at("nagel", 1.9 + (i * Math.PI) / 7.5));
-plink(at("loch", 1.05));
-plink(at("loch", 1.2));
-drill(at("wasser", 2.4), 1.1);
-water(at("wasser", 3.5), at("finger", 1.1) - at("wasser", 3.5), 0.55);
-squish(at("finger", 1.0));
-boom(at("finger", 3.5));
-bell(at("paket", 0.35));
-squish(at("kaugummi", 1.1));
-for (let i = 0; i < 6; i++) step(at("kaugummi", 2.1 + i * 0.13));
-water(at("ente", -0.15), 4.15, 0.3);
-squeak(at("ente", 2.3));
-squeak(at("ente", 5.25));
-plink(at("hammer", 2.4));
-whoosh(at("hammer", 4.5));
-smash(at("hammer", 4.78));
-clink(at("nachbar", 2.0));
-clink(at("nachbar", 2.5));
-cricket(at("blick", -0.1), 2.9);
-squeak(at("blick", 3.4));
-boom(at("schief", 1.8));
-for (const t of [0.4, 1.1, 1.9, 2.6, 3.4, 4.1]) clink(at("essen", t));
-for (const t of [5.0, 5.35, 5.7, 6.05, 6.4]) coin(at("ende", t));
-squeak(at("ende", 7.1));
+const sceneOf = Object.fromEntries(timings.map((s) => [s.id, s.words]));
+/** Zeitpunkt des n-ten Vorkommens eines Wortes in einer Szene. */
+const at = (scene, word, offset = 0, n = 1) => {
+  const match = sceneOf[scene].filter((w) => w.text.replace(/[.,!?:]/g, "") === word)[n - 1];
+  if (!match) throw new Error(`„${word}“ fehlt in Szene „${scene}“`);
+  return match.start + offset;
+};
 
-// Gezupfte Begleitung; schweigt beim Loch, bei der Explosion und beim Anstarren.
-const pluck = (when, f, volume) => add(when, 0.4, volume, (t) => (sine(f, t) + 0.4 * sine(2 * f, t) + 0.15 * sine(3 * f, t)) * Math.exp(-t * 11));
+for (let i = 1; i <= 5; i++) tap(at("nagel", "Nagel", 0.1 + (i * Math.PI) / 13));
+coin(at("nagel", "fertig"));
+plink(at("loch", "fällt", 0.4));
+plink(at("loch", "fällt", 0.52));
+boom(at("loch", "Loch"));
+drill(at("wasser", "triffst"), at("wasser", "Wasserleitung") - at("wasser", "triffst"));
+smash(at("wasser", "Wasserleitung"));
+water(at("wasser", "Wasserleitung"), at("finger", "drauf", 0.1) - at("wasser", "Wasserleitung"), 0.5);
+squish(at("finger", "drauf", -0.05));
+coin(at("finger", "super"));
+boom(at("finger", "du"));
+bell(at("paket", "klingelt"));
+whoosh(at("paket", "Paket", -0.1));
+boom(at("paket", "Paket"));
+boom(at("paket", "Drecksding"));
+whoosh(at("kaugummi", "rein", -0.35));
+squish(at("kaugummi", "rein", -0.1));
+for (let t = at("kaugummi", "los"); t < at("ente", "Aber"); t += 0.105) step(t);
+whoosh(at("kaugummi", "Renn", -0.1));
+water(at("ente", "Aber"), at("ente", "Du") - at("ente", "Aber"), 0.26);
+squeak(at("ente", "Ente"));
+boom(at("ente", "Was"));
+squeak(at("ente", "Ente", 0.3, 2));
+boom(at("hammer", "Scheiß"));
+plink(at("hammer", "vorsichtig", 0.3));
+whoosh(at("hammer", "Vorschlaghammer", 0.25));
+smash(at("hammer", "Vorschlaghammer", 0.5));
+for (const t of [0, 0.25, 0.5, 0.75]) clink(at("nachbar", "frisst", t));
+cricket(at("blick", "Er"), at("blick", "Die") - at("blick", "Er"));
+squeak(at("blick", "Depp"));
+boom(at("schief", "schief"));
+boom(at("wut", "Alter"));
+boom(at("wut", "Welches"));
+smash(at("wut", "Wand"));
+for (let t = 0.2; t < 3.2; t += 0.4) clink(at("essen", "Jetzt", t));
+for (let i = 0; i < 8; i++) coin(at("ende", "zahlt", i * 0.2));
+squeak(at("ende", "Miete", 0.75));
+
+// Schnelle Polka mit Schlagzeug; setzt für die Gags kurz aus.
+const pluck = (when, f, volume) => add(when, 0.3, volume, (t) => (sine(f, t) + 0.5 * sine(2 * f, t) + 0.25 * sine(3 * f, t)) * Math.exp(-t * 13));
+const kick = (when) => add(when, 0.18, 0.3, (t) => sine(120 * Math.exp(-t * 14) + 42, t) * Math.exp(-t * 16));
+const snare = (when) => add(when, 0.12, 0.1, (t) => (noise() + 0.4 * sine(190, t)) * Math.exp(-t * 32));
+const hat = (when) => add(when, 0.04, 0.035, (t) => noise() * Math.exp(-t * 90));
 const silent = [
-  [at("wasser", 2.4), at("finger", 1.2)],
-  [at("finger", 3.4), at("paket", 1.0)],
-  [at("ente", 4.0), at("hammer", -0.1)],
-  [at("hammer", 3.0), at("essen", -0.1)],
+  [at("loch", "fällt"), at("loch", "und")],
+  [at("finger", "Du"), at("paket", "Und")],
+  [at("ente", "Du"), at("hammer", "Scheiß")],
+  [at("hammer", "Ganz"), at("hammer", "Mit")],
+  [at("hammer", "Vorschlaghammer", 0.5), at("nachbar", "frisst")],
+  [at("blick", "Er"), at("wut", "Alter")],
 ];
 const C = 130.81;
-const chords = [[1, 1.25, 1.5], [0.84, 1, 1.25], [0.667, 0.84, 1], [0.75, 0.944, 1.125]];
-const BEAT = 60 / 126;
-for (let beat = 0; beat * BEAT < SECONDS - 0.8; beat++) {
+const chords = [[1, 1.26, 1.5], [1.335, 1.682, 2], [1.5, 1.888, 2.245], [1, 1.26, 1.5]];
+const melody = [4, 5.04, 6, 5.04, 5.34, 5.04, 4.49, 4, 4.49, 5.04, 5.34, 6, 6.73, 6, 5.04, 4.49];
+const BEAT = 60 / 164;
+for (let beat = 0; beat * BEAT < SECONDS - 0.5; beat++) {
   const when = beat * BEAT;
   if (silent.some(([from, to]) => when >= from && when < to)) continue;
   const chord = chords[Math.floor(beat / 4) % 4];
-  if (beat % 2 === 0) pluck(when, C * chord[beat % 4 ? 2 : 0], 0.11);
-  else for (const note of chord) pluck(when, C * 2 * note, 0.035);
-  if (beat % 4 === 3) pluck(when + BEAT / 2, C * 4 * chord[1], 0.04);
+  if (beat % 2 === 0) {
+    kick(when);
+    pluck(when, (C / 2) * chord[beat % 4 ? 2 : 0], 0.16);
+  } else {
+    snare(when);
+    for (const note of chord) pluck(when, C * 2 * note, 0.04);
+  }
+  hat(when);
+  hat(when + BEAT / 2);
+  pluck(when, C * melody[beat % 16], 0.045);
 }
 
 const wav = Buffer.alloc(44 + mix.length * 2);

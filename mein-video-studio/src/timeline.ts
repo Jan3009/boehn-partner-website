@@ -12,6 +12,16 @@ export type TimedScene = {
   words: Word[];
 };
 
+/** Entfernt Satzzeichen, damit Wörter verglichen werden können. */
+export const plain = (text: string) => text.replace(/[.,!?:]/g, "");
+
+/** Beginn des n-ten Vorkommens eines Wortes, relativ zum Szenenstart. */
+export const wordTime = (scene: TimedScene, word: string, n = 1) => {
+  const match = scene.words.filter((w) => plain(w.text) === word)[n - 1];
+  if (!match) throw new Error(`„${word}“ (${n}.) fehlt in Szene „${scene.id}“`);
+  return match.start - scene.voiceStart;
+};
+
 export const loadScenes = async (): Promise<TimedScene[]> => {
   const response = await fetch(staticFile("voice/timings.json"));
   if (!response.ok) throw new Error("Stimme fehlt. Bitte „npm run voice“ ausführen.");

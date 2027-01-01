@@ -1,82 +1,36 @@
 {
   "title": "Nur schnell ein Bild aufhängen",
   "voice": {
-    "name": "Eric",
-    "id": "cjVigY5qzO86Huf0OWal",
-    "model": "eleven_multilingual_v2"
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {"stability": 0.3}
   },
   "highlights": [
-    "Nagel",
-    "Loch",
-    "Bohrmaschine",
-    "Wasserleitung",
-    "Finger",
-    "nie",
-    "Paket",
-    "Kaugummi",
-    "Ente",
-    "keine",
-    "vorsichtig",
-    "Vorschlaghammer",
-    "Nachbar",
-    "Spaghetti",
-    "schief",
-    "Wohnzimmer",
-    "Boden",
-    "Miete"
+    "fertig", "scheiß", "Loch", "verdammte", "Wasserleitung", "Finger", "Vollidiot", "klingelt",
+    "verfickte", "Paket", "Drecksding", "Kaugummi", "Renn", "renn", "Ente", "Hölle", "Scheiß",
+    "Vorschlaghammer", "frisst", "Spaghetti", "Depp", "Penner", "schief", "Alter", "Welches",
+    "Wand", "fresst", "Wohnzimmer", "Boden", "Miete"
   ],
+  "captions": {
+    "scheiß": "schei*",
+    "Scheiß": "Schei*",
+    "verfickte": "verf*ckte"
+  },
   "scenes": [
-    {
-      "id": "nagel",
-      "text": "Wenn du ein Bild aufhängen willst, brauchst du nur einen Nagel."
-    },
-    {
-      "id": "loch",
-      "text": "Aber der Nagel fällt raus, und jetzt hast du ein Loch."
-    },
-    {
-      "id": "wasser",
-      "text": "Also holst du die Bohrmaschine. Und triffst genau die Wasserleitung."
-    },
-    {
-      "id": "finger",
-      "text": "Also hältst du den Finger drauf. Das klappt super. Du darfst nur nie wieder weg."
-    },
-    {
-      "id": "paket",
-      "text": "Aber es klingelt. Dein Paket. Auf das wartest du seit drei Wochen."
-    },
-    {
-      "id": "kaugummi",
-      "text": "Also stopfst du einen Kaugummi rein und rennst los."
-    },
-    {
-      "id": "ente",
-      "text": "Aber als du zurückkommst, schwimmt eine Ente durchs Wohnzimmer. Du besitzt keine Ente."
-    },
-    {
-      "id": "hammer",
-      "text": "Also willst du das Rohr freilegen. Ganz vorsichtig. Mit dem Vorschlaghammer."
-    },
-    {
-      "id": "nachbar",
-      "text": "Aber hinter der Wand sitzt dein Nachbar und isst Spaghetti."
-    },
-    {
-      "id": "blick",
-      "text": "Er guckt dich an. Du guckst ihn an. Die Ente guckt euch beide an."
-    },
-    {
-      "id": "schief",
-      "text": "Dann sagt er: Das Bild hängt schief."
-    },
-    {
-      "id": "essen",
-      "text": "Also esst ihr jetzt jeden Abend zusammen. Ihr habt ja auch nur noch ein Wohnzimmer."
-    },
-    {
-      "id": "ende",
-      "text": "Und das Bild? Das steht auf dem Boden. Da sieht es sowieso besser aus. Und die Ente zahlt inzwischen Miete."
-    }
+    {"id": "nagel", "text": "[excited] Du willst ein Bild aufhängen. Ein Nagel, zwei Minuten, fertig. Denkst du!"},
+    {"id": "loch", "text": "[annoyed] Aber der scheiß Nagel fällt raus, und jetzt hast du ein Loch."},
+    {"id": "wasser", "text": "[excited] Also holst du die Bohrmaschine, und triffst natürlich [shouting] genau die verdammte Wasserleitung!"},
+    {"id": "finger", "text": "[excited] Also Finger drauf! Klappt super. [sarcastic] Du darfst nur nie wieder weg, du Vollidiot."},
+    {"id": "paket", "text": "[excited] Und genau jetzt klingelt es. [shouting] Das verfickte Paket! [angry] Drei Wochen wartest du auf das Drecksding!"},
+    {"id": "kaugummi", "text": "[excited] Also Kaugummi rein und los! [shouting] Renn, Junge, renn!"},
+    {"id": "ente", "text": "[excited] Aber als du zurückkommst, schwimmt da eine Ente durchs Wohnzimmer. [shouting] Was zur Hölle? Du hast gar keine Ente!"},
+    {"id": "hammer", "text": "[angry] Scheiß drauf, das Rohr muss frei. [whispers] Ganz vorsichtig. [shouting] Mit dem Vorschlaghammer!"},
+    {"id": "nachbar", "text": "[surprised] Und hinter der Wand sitzt dein Nachbar und frisst Spaghetti."},
+    {"id": "blick", "text": "[deadpan] Er guckt dich an. Du guckst ihn an. Die Ente guckt, als wärst du der letzte Depp."},
+    {"id": "schief", "text": "[annoyed] Und was sagt der Penner? [deadpan] Das Bild hängt schief."},
+    {"id": "wut", "text": "[shouting] Alter! Welches Bild? Da ist nicht mal mehr eine Wand!"},
+    {"id": "essen", "text": "[excited] Jetzt fresst ihr jeden Abend zusammen. Ihr habt ja auch nur noch ein Wohnzimmer."},
+    {"id": "ende", "text": "[excited] Und das scheiß Bild? Steht auf dem Boden. Und die Ente? [laughing] Die zahlt als Einzige pünktlich Miete!"}
   ]
 }

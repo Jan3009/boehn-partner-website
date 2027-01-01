@@ -1,6 +1,6 @@
 import {Ball, Limb, type Vec3} from "./parts";
 
-type Mood = "stolz" | "panik" | "trocken";
+type Mood = "stolz" | "panik" | "trocken" | "wut";
 
 export type PersonProps = {
   position?: Vec3;
@@ -51,6 +51,15 @@ const Eye = ({x, mood, look, closed}: {x: number; mood: Mood; look: [number, num
 };
 
 const Mouth = ({mood, talk}: {mood: Mood; talk: number}) => {
+  if (mood === "wut") {
+    const open = 0.55 + talk * 0.75;
+    return (
+      <group position={[0, -0.215, 0.235]}>
+        <Ball position={[0, 0, 0]} radius={0.1} scale={[1.15, open, 0.5]} color="#4A0E0E" />
+        <Limb from={[-0.05, 0.045 * open, 0.045]} to={[0.05, 0.045 * open, 0.045]} radius={0.016} color="#FFFFFF" />
+      </group>
+    );
+  }
   if (talk > 0) {
     return <Ball position={[0, -0.2, 0.25]} radius={0.06} scale={[1, 0.25 + talk * 0.9, 0.5]} color="#5A1414" />;
   }
@@ -68,17 +77,18 @@ const Mouth = ({mood, talk}: {mood: Mood; talk: number}) => {
   );
 };
 
-type HeadProps = Required<Pick<PersonProps, "mood" | "look" | "hair" | "moustache" | "glasses" | "talk">> & {cap?: string; closed: boolean};
+type HeadProps = Required<Pick<PersonProps, "mood" | "look" | "hair" | "moustache" | "glasses" | "talk">> & {cap?: string; closed: boolean; time: number};
 
-const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed}: HeadProps) => {
+const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time}: HeadProps) => {
+  const skin = mood === "wut" ? "#E2452F" : SKIN;
   const browY = mood === "panik" ? 0.215 : mood === "stolz" ? 0.19 : 0.165;
-  const tilt = mood === "panik" ? 0.045 : mood === "stolz" ? -0.012 : 0;
+  const tilt = mood === "panik" ? 0.045 : mood === "stolz" ? -0.012 : mood === "wut" ? -0.045 : 0;
   return (
     <group>
-      <Ball position={[0, 0, 0]} radius={0.32} scale={[0.98, 1.12, 0.92]} color={SKIN} />
+      <Ball position={[0, 0, 0]} radius={0.32} scale={[0.98, 1.12, 0.92]} color={skin} />
       {[-1, 1].map((side) => (
         <group key={side}>
-          <Ball position={[side * 0.315, 0, 0]} radius={0.07} scale={[0.6, 1, 0.8]} color={SKIN} />
+          <Ball position={[side * 0.315, 0, 0]} radius={0.07} scale={[0.6, 1, 0.8]} color={skin} />
           <Ball position={[side * 0.27, 0.12, -0.06]} radius={0.13} scale={[0.55, 0.9, 1.2]} color={hair} roughness={0.95} />
           <Eye x={side * 0.088} mood={mood} look={look} closed={closed} />
           <Limb
@@ -87,6 +97,9 @@ const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed}: HeadPro
             radius={0.016}
             color={hair}
           />
+          {mood === "wut" ? (
+            <Ball position={[side * (0.4 + ((time * 1.7) % 1) * 0.3), 0.12 + ((time * 1.7) % 1) * 0.25, 0]} radius={0.05 + ((time * 1.7) % 1) * 0.07} color="#FFFFFF" roughness={1} />
+          ) : null}
           {glasses ? (
             <mesh position={[side * 0.092, 0.07, 0.34]}>
               <torusGeometry args={[0.082, 0.011, 10, 28]} />
@@ -108,7 +121,7 @@ const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed}: HeadPro
       {(cap ? [] : [-1, 0, 1]).map((n) => (
         <Limb key={n} from={[n * 0.03, 0.34, 0]} to={[n * 0.09, 0.45 - Math.abs(n) * 0.03, 0.02]} radius={0.007} color={hair} />
       ))}
-      <Ball position={[0, -0.02, 0.34]} radius={0.068} scale={[1, 0.92, 1]} color="#E8996F" />
+      <Ball position={[0, -0.02, 0.34]} radius={0.068} scale={[1, 0.92, 1]} color={mood === "wut" ? "#C22F20" : "#E8996F"} />
       <Mouth mood={mood} talk={talk} />
     </group>
   );
@@ -140,7 +153,7 @@ export const Person = ({
   running = false,
 }: PersonProps) => {
   const hip = 0.5;
-  const closed = mood !== "panik" && time % 2.9 > 2.78;
+  const closed = (mood === "stolz" || mood === "trocken") && time % 2.9 > 2.78;
   const bob = running ? Math.abs(Math.sin(time * 13)) * 0.07 : Math.sin(time * 2.6) * 0.008;
   const stride = (side: number) => (running ? Math.sin(time * 13) * side : 0);
   return (
@@ -150,7 +163,7 @@ export const Person = ({
       <Ball position={[0, hip + 0.03, 0]} radius={0.235} scale={[1, 0.62, 0.88]} color={pants} />
       <Limb from={[0, 1.04, 0]} to={[0, 1.14, 0]} radius={0.085} color={SKIN} />
       <group position={[0, 1.42 + bob, 0.03]} rotation={[0, 0, Math.sin(time * 1.7) * 0.025]}>
-        <Head mood={mood} look={look} hair={hair} moustache={moustache} glasses={glasses} talk={talk} cap={cap} closed={closed} />
+        <Head mood={mood} look={look} hair={hair} moustache={moustache} glasses={glasses} talk={talk} cap={cap} closed={closed} time={time} />
       </group>
       {([[-1, leftHand], [1, rightHand]] as const).map(([side, hand]) => {
         const shoulder: Vec3 = [side * 0.22, 1.0, 0];

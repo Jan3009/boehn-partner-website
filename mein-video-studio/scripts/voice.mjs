@@ -26,9 +26,9 @@ const response = await fetch(
     body: JSON.stringify({
       text,
       model_id: voice.model,
-      voice_settings: {stability: 0.5, similarity_boost: 0.75},
+      voice_settings: voice.settings,
     }),
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(180_000),
   },
 );
 if (!response.ok) {
@@ -44,7 +44,9 @@ if (alignment.characters.join("") !== text) {
 
 let offset = 0;
 const timings = scenes.map((scene) => {
-  const words = [...scene.text.matchAll(/\S+/g)].map((match) => ({
+  // Regieanweisungen wie [shouting] sind keine gesprochenen Wörter.
+  const spoken = scene.text.replace(/\[[^\]]*\]/g, (tag) => " ".repeat(tag.length));
+  const words = [...spoken.matchAll(/\S+/g)].map((match) => ({
     text: match[0],
     start: starts[offset + match.index],
     end: ends[offset + match.index + match[0].length - 1],
