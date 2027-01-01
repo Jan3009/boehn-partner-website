@@ -9,6 +9,8 @@ import {SCENES as spinneScenes} from "./spinne/scenes";
 import spinneScript from "./spinne/script.json";
 import {SCENES as rasenScenes} from "./rasen/scenes";
 import rasenScript from "./rasen/script.json";
+import {SCENES as eiScenes} from "./ei/scenes";
+import eiScript from "./ei/script.json";
 
 export type Episode = {
   script: {
@@ -27,6 +29,7 @@ export const EPISODES = {
   klo: {script: kloScript, scenes: kloScenes},
   spinne: {script: spinneScript, scenes: spinneScenes},
   rasen: {script: rasenScript, scenes: rasenScenes},
+  ei: {script: eiScript, scenes: eiScenes},
 } satisfies Record<string, Episode>;
 
 export type EpisodeName = keyof typeof EPISODES;
