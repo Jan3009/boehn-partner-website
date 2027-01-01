@@ -8,4 +8,3 @@ Referenz: ein Video (Bett auf der Autobahn), rund 8 Sekunden ohne Abspann.
   für richtig, rotes Kreuz für falsch.
 - **Untertitel:** ein Wort zur Zeit, grün bei richtig, rot bei falsch.
 - **Länge:** für 61 Sekunden mehrere Ratschläge mit Steigerung aneinanderreihen.
-- **Geeignet für:** schnelle, günstige Videos. Geringster Aufwand.

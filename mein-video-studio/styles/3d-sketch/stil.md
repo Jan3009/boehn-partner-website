@@ -9,4 +9,3 @@ Referenz: ein Video (Wohnungsbesichtigung), 112 Sekunden.
 - **Kamera:** viele Schnitte, Nahaufnahme für jede Reaktion.
 - **Untertitel:** klein, weiß, Serifenschrift, ganze Satzteile.
 - **Nicht übernehmen:** Figuren, Firmenname, Herkunftsklischees, Schimpfwörter.
-- **Geeignet für:** Serie mit wiederkehrenden eigenen Figuren. Höchster Aufwand.

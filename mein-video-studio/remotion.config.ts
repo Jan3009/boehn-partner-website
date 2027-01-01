@@ -15,4 +15,6 @@ const cloudBrowser = "/opt/pw-browsers/chromium_headless_shell";
 if (existsSync(cloudBrowser)) {
   Config.setBrowserExecutable(cloudBrowser);
   Config.setConcurrency("100%");
+  // Keine Grafikkarte vorhanden, 3D wird auf dem Prozessor berechnet.
+  Config.setChromiumOpenGlRenderer("swangle");
 }

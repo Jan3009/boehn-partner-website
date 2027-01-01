@@ -1,29 +1,23 @@
 {
+  "title": "Nur schnell ein Bild aufhängen",
   "voice": {
     "name": "Eric",
     "id": "cjVigY5qzO86Huf0OWal",
     "model": "eleven_multilingual_v2"
   },
   "scenes": [
-    {
-      "id": "hook",
-      "minSeconds": 4,
-      "text": "Bevor jemand bei dir anruft, hat er dich längst gegoogelt."
-    },
-    {
-      "id": "problem",
-      "minSeconds": 3,
-      "text": "Was er dort findet, entscheidet."
-    },
-    {
-      "id": "services",
-      "minSeconds": 4,
-      "text": "Du machst dein Handwerk. Wir den Rest."
-    },
-    {
-      "id": "cta",
-      "minSeconds": 4,
-      "text": "Böhn und Partner. Jetzt kostenloses Erstgespräch sichern."
-    }
+    {"id": "nagel", "minSeconds": 3, "text": "Wenn du ein Bild aufhängen willst, brauchst du nur einen Nagel."},
+    {"id": "loch", "minSeconds": 3, "text": "Aber der Nagel fällt raus, und jetzt hast du ein Loch."},
+    {"id": "wasser", "minSeconds": 4, "text": "Also holst du die Bohrmaschine. Und triffst genau die Wasserleitung."},
+    {"id": "finger", "minSeconds": 3, "text": "Also hältst du den Finger drauf. Das klappt super. Du darfst nur nie wieder weg."},
+    {"id": "paket", "minSeconds": 4, "text": "Aber es klingelt. Dein Paket. Auf das wartest du seit drei Wochen."},
+    {"id": "kaugummi", "minSeconds": 3, "text": "Also stopfst du einen Kaugummi rein und rennst los."},
+    {"id": "ente", "minSeconds": 4, "text": "Aber als du zurückkommst, schwimmt eine Ente durchs Wohnzimmer. Du besitzt keine Ente."},
+    {"id": "hammer", "minSeconds": 4, "text": "Also willst du das Rohr freilegen. Ganz vorsichtig. Mit dem Vorschlaghammer."},
+    {"id": "nachbar", "minSeconds": 4, "text": "Aber hinter der Wand sitzt dein Nachbar und isst Spaghetti."},
+    {"id": "blick", "minSeconds": 4, "text": "Er guckt dich an. Du guckst ihn an. Die Ente guckt euch beide an."},
+    {"id": "schief", "minSeconds": 3, "text": "Dann sagt er: Das Bild hängt schief."},
+    {"id": "essen", "minSeconds": 4, "text": "Also esst ihr jetzt jeden Abend zusammen. Ihr habt ja auch nur noch ein Wohnzimmer."},
+    {"id": "ende", "minSeconds": 5, "text": "Und das Bild? Das steht auf dem Boden. Da sieht es sowieso besser aus. Und die Ente zahlt inzwischen Miete."}
   ]
 }

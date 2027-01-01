@@ -10,4 +10,3 @@ Referenzen: drei Videos (Insel-Haus, Autodieb, Pool), 63 bis 75 Sekunden.
 - **Kamera:** fast ohne Schnitte, langsame Fahrten und schnelle Schwenks.
 - **Untertitel:** ein Wort zur Zeit, mittig, fett. Schlüsselwörter gelb.
   Optional oben ein großes Schlagwort, bei Pannen rot und schräg.
-- **Geeignet für:** Website, Google und Werbung bildlich erklären.

@@ -1,21 +1,22 @@
 # Mein Video-Studio
 
-Remotion-Projekt für Reels und TikToks von Böhn & Partner (1080 × 1920, 30 fps).
+Remotion-Projekt für lustige 3D-Reels und TikToks (1080 × 1920, 30 fps).
 
 ```bash
 npm ci              # einmalig: Pakete installieren
 npm run voice:check # Zeichen zählen, kostenlos
 npm run voice       # Stimme erzeugen, verbraucht ElevenLabs-Credits
 npm run studio      # Vorschau im Browser
-npm run render      # Video nach out/reel.mp4 rendern
+npm run entwurf     # Standbilder nach out/entwurf/ rendern
 npm run typecheck   # Code prüfen
 ```
 
 - `src/script.json`: Sprechertext, Stimme und Mindestlänge jeder Szene
-- `src/Reel.tsx`: Gestaltung der Szenen
+- `src/Entwurf.tsx`: Standbilder der wichtigsten Szenen
+- `src/three/`: 3D-Figuren, Raum und Requisiten
 - `src/Captions.tsx`: Untertitel
 - `styles/`: Stil-Vorlagen
-- `src/theme.ts`: Farben und Schriften
+- `src/theme.ts`: Farben und Schrift
 - `public/`: Schriften, später Bilder, Clips und Ton
 - `out/`: fertige Videos (werden nicht ins Repo übernommen)
 

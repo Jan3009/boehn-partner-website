@@ -4,19 +4,23 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render Reel out/reel.mp4",
     "typecheck": "tsc --noEmit",
     "voice": "node --use-env-proxy scripts/voice.mjs && node scripts/normalize.mjs",
-    "voice:check": "node scripts/voice.mjs --dry-run"
+    "voice:check": "node scripts/voice.mjs --dry-run",
+    "entwurf": "remotion render Entwurf out/entwurf --sequence --image-format=png"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.553",
+    "@remotion/three": "4.0.553",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.553"
+    "remotion": "4.0.553",
+    "three": "0.184.0"
   },
   "devDependencies": {
     "@types/react": "19.3.4",
+    "@types/three": "0.188.0",
     "typescript": "5.9.3"
   },
   "overrides": {

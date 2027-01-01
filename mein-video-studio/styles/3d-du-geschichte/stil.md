@@ -11,4 +11,3 @@ Referenz: ein Video (Lebkuchenherz), rund 84 Sekunden ohne Abspann.
 - **Untertitel:** ein Wort zur Zeit, sehr groß, Großbuchstaben, dunkle Kontur.
   Satzende und Schlüsselwörter gelb.
 - **Nicht übernehmen:** Figur, Drogenbezug, Schimpfwörter.
-- **Geeignet für:** Alltag von Handwerkern und Kunden, Figur mit Wiedererkennung.

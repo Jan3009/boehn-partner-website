@@ -1,6 +1,6 @@
 ---
 name: video-erstellen
-description: Erstellt Hochkant-Videos (Reels, TikToks) für Böhn & Partner mit Remotion, von Briefing und Skript über Stimme und Untertitel bis zum fertigen MP4. Nutzen bei „mach ein Video“, „neues Reel“, „TikTok erstellen“ oder Änderungen an einem bestehenden Video.
+description: Erstellt lustige 3D- und Zeichentrick-Videos (Reels, TikToks) mit Remotion, von Idee und Skript über Stimme und Untertitel bis zum fertigen MP4. Nutzen bei „mach ein Video“, „neues Reel“, „TikTok erstellen“ oder Änderungen an einem bestehenden Video.
 ---
 
 # Video erstellen
@@ -10,25 +10,19 @@ zuerst `npm ci`.
 
 ## 1. Briefing
 
-`PROJEKT-KONTEXT.md` (Zielgruppe, Farben, Ansprache), `feedback.md` neben dieser
-Datei und die `stil.md` des gewählten Stils lesen. Ein Satz als Auftrag genügt,
-zum Beispiel „Video über veraltete Websites“. Dann klären, was
-der Nutzer noch nicht gesagt hat, höchstens drei Fragen auf einmal:
-
-- Thema und eine Kernaussage
-- Ziel: Anfragen, Bekanntheit oder Erklärung
-- Stil aus `styles/`, Stimme (Länge steht in `feedback.md`)
+`feedback.md` neben dieser Datei und die `stil.md` des gewählten Stils in
+`mein-video-studio/styles/` lesen. Ein Satz als Auftrag genügt. Fehlt das Thema,
+drei eigene lustige Ideen vorschlagen.
 
 ## 2. Skript
 
-- Der erste Satz muss ohne Vorwissen neugierig machen. Der Text dazu steht ab Bild 1.
-- Du-Ansprache, kurze gesprochene Sätze, ein Gedanke pro Szene, am Ende genau
-  eine Aufforderung.
-- Keine erfundenen Zahlen, Kundenstimmen oder Erfolge, keine Ranking-Garantien,
-  keine Preise. Statistiken nur mit geprüfter Quelle.
+- Alltag, den jeder kennt, und dann Schritt für Schritt absurder. Trocken erzählt.
+- Der erste Satz setzt die Situation, alle 3 bis 5 Sekunden passiert etwas Neues.
+- Etwas Kleines vom Anfang kommt am Ende als Pointe zurück.
+- Eigene Ideen und Figuren, keine Nacherzählung der Vorlagen.
 - Skript als Tabelle (Szene, Sprechertext, Bild) zeigen und **Freigabe abwarten**.
-- Danach in `src/script.json` eintragen. Jede neue Szenen-ID braucht eine
-  Komponente in `VISUALS` in `src/Reel.tsx`.
+- Danach in `src/script.json` eintragen und jede Szene aus den Bausteinen in
+  `src/three/` bauen (Figuren, Raum, Requisiten).
 
 ## 3. Stimme
 
@@ -37,8 +31,8 @@ der Nutzer noch nicht gesagt hat, höchstens drei Fragen auf einmal:
   Nur mit freigegebenem Skript ausführen, nicht für reine Bildänderungen.
 - Schlüssel nie in Chat, Code oder Repo. Fehlt er in der Cloud: sicheres
   Formular für `api.elevenlabs.io`, Header `xi-api-key`.
-- Vor Werbenutzung darauf hinweisen, dass der ElevenLabs-Tarif gewerbliche
-  Nutzung erlauben muss.
+- Vor Veröffentlichungen, die Geld bringen sollen, darauf hinweisen, dass der
+  ElevenLabs-Tarif gewerbliche Nutzung erlauben muss.
 
 ## 4. Untertitel
 
@@ -48,13 +42,13 @@ an. Prüfen: nichts überdeckt, keine Zeile breiter als der Platz.
 ## 5. Rendern und prüfen
 
 Vor dem fertigen Video je Szene ein Standbild zeigen und **Freigabe abwarten**:
-`npx remotion still Reel out/szene-1.png --frame=60`
+`npx remotion render Entwurf out/entwurf --sequence --image-format=png`
 
-1. `npm run typecheck`, dann `npm run render`.
+1. `npm run typecheck`, dann das fertige Video rendern.
 2. Mit `ffprobe` prüfen: 1080 × 1920, H.264, yuv420p, Tonspur vorhanden.
 3. Standbilder aus jeder Szene ansehen: Umbrüche, Ränder, Lesbarkeit. Rechts
    150 px und unten 470 px bleiben frei für die Bedienelemente der Apps.
-4. `out/reel.mp4` dem Nutzer schicken. Offen sagen, dass Klang und Aussprache
+4. Das MP4 dem Nutzer schicken. Offen sagen, dass Klang und Aussprache
    nur der Nutzer beurteilen kann.
 5. Code auf dem Arbeitsbranch committen. Videos, Stimme und Referenzbilder
    nicht, das Repo ist öffentlich.

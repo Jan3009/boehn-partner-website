@@ -49,7 +49,7 @@ export const Captions = ({words}: {words: Word[]}) => {
           style={{
             color:
               seconds >= word.start && seconds <= word.end + 0.08
-                ? colors.orange
+                ? colors.yellow
                 : colors.white,
           }}
         >
