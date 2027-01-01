@@ -2,6 +2,7 @@ import {Composition, Still} from "remotion";
 import {EPISODES, type EpisodeName} from "./episodes";
 import {Film} from "./Film";
 import {Avatar} from "./Avatar";
+import {ProfileBackground} from "./ProfileBackground";
 import {FPS} from "./theme";
 import {loadScenes, TOTAL_SECONDS} from "./timeline";
 
@@ -21,5 +22,7 @@ export const Root = () => (
       />
     ))}
     <Still id="profilbild" component={Avatar} width={1080} height={1080} />
+    <Still id="hintergrund-hoch" component={ProfileBackground} width={1080} height={1920} />
+    <Still id="hintergrund-quer" component={ProfileBackground} width={1920} height={1080} />
   </>
 );

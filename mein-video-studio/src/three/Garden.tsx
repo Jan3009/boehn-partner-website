@@ -262,3 +262,12 @@ export const Invoice = ({position, rotation = [0, 0, 0]}: {position: Vec3; rotat
     </group>
   );
 };
+
+/** Brennende Hecke und brennender Zaun, Stärke jeweils 0 bis 1. */
+export const Burning = ({time, hedge = 0, fence = 0}: {time: number; hedge?: number; fence?: number}) => (
+  <>
+    {[-1.9, -1.35, -0.8, -0.25].map((x, i) => <Flames key={x} position={[x, 0.55, -0.95]} size={hedge * (1.3 + (i % 2) * 0.4)} time={time + i} />)}
+    {[-1.5, -0.7, 0.1, 0.9, 1.7].map((x, i) => <Flames key={x} position={[x, 0.8, -1.6]} size={fence * (1.5 + (i % 2) * 0.5)} time={time + i * 2} />)}
+    {hedge + fence > 0.5 ? <Smoke position={[-0.4, 1.3, -1.5]} time={time} width={3} strength={0.45} count={20} /> : null}
+  </>
+);

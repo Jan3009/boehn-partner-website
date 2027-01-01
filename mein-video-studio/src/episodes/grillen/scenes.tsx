@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 import {boleg, clamp, ease, mix, mixVec, oleg, type SceneFunction, yell} from "../../scene-tools";
-import {Bucket, Downpour, DuckHelmet, Flames, Garden, Grill, HairDryer, Helicopter, Hose, Invoice, Sausage, Smoke, Spray} from "../../three/Garden";
+import {Bucket, Burning, Downpour, DuckHelmet, Flames, Garden, Grill, HairDryer, Helicopter, Hose, Invoice, Sausage, Smoke, Spray} from "../../three/Garden";
 import {Ball, Limb, type Vec3} from "../../three/parts";
 import {Person} from "../../three/Person";
 import {Duck} from "../../three/Room";
@@ -15,14 +15,6 @@ const DOWN_LEFT: Vec3 = [-0.34, 0.76, 0.18];
 const DOWN_RIGHT: Vec3 = [0.34, 0.76, 0.18];
 
 const world = (base: Vec3, hand: Vec3): Vec3 => [base[0] + hand[0], base[1] + hand[1], base[2] + hand[2]];
-
-const Burning = ({time, hedge = 0, fence = 0}: {time: number; hedge?: number; fence?: number}) => (
-  <>
-    {[-1.9, -1.35, -0.8, -0.25].map((x, i) => <Flames key={x} position={[x, 0.55, -0.95]} size={hedge * (1.3 + (i % 2) * 0.4)} time={time + i} />)}
-    {[-1.5, -0.7, 0.1, 0.9, 1.7].map((x, i) => <Flames key={x} position={[x, 0.8, -1.6]} size={fence * (1.5 + (i % 2) * 0.5)} time={time + i * 2} />)}
-    {hedge + fence > 0.5 ? <Smoke position={[-0.4, 1.3, -1.5]} time={time} width={3} strength={0.45} count={20} /> : null}
-  </>
-);
 
 /** Schlauch vom linken Bildrand unter der Ente durch bis zur Düse. */
 const GardenHose = ({end}: {end: Vec3}) => (
