@@ -17,7 +17,7 @@ der Nutzer noch nicht gesagt hat, höchstens drei Fragen auf einmal:
 
 - Thema und eine Kernaussage
 - Ziel: Anfragen, Bekanntheit oder Erklärung
-- Stil aus `styles/`, Länge (Standard 15 bis 30 Sekunden), Stimme
+- Stil aus `styles/`, Stimme (Länge steht in `feedback.md`)
 
 ## 2. Skript
 
