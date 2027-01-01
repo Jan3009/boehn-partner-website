@@ -5,19 +5,78 @@
     "id": "cjVigY5qzO86Huf0OWal",
     "model": "eleven_multilingual_v2"
   },
+  "highlights": [
+    "Nagel",
+    "Loch",
+    "Bohrmaschine",
+    "Wasserleitung",
+    "Finger",
+    "nie",
+    "Paket",
+    "Kaugummi",
+    "Ente",
+    "keine",
+    "vorsichtig",
+    "Vorschlaghammer",
+    "Nachbar",
+    "Spaghetti",
+    "schief",
+    "Wohnzimmer",
+    "Boden",
+    "Miete"
+  ],
   "scenes": [
-    {"id": "nagel", "minSeconds": 3, "text": "Wenn du ein Bild aufhängen willst, brauchst du nur einen Nagel."},
-    {"id": "loch", "minSeconds": 3, "text": "Aber der Nagel fällt raus, und jetzt hast du ein Loch."},
-    {"id": "wasser", "minSeconds": 4, "text": "Also holst du die Bohrmaschine. Und triffst genau die Wasserleitung."},
-    {"id": "finger", "minSeconds": 3, "text": "Also hältst du den Finger drauf. Das klappt super. Du darfst nur nie wieder weg."},
-    {"id": "paket", "minSeconds": 4, "text": "Aber es klingelt. Dein Paket. Auf das wartest du seit drei Wochen."},
-    {"id": "kaugummi", "minSeconds": 3, "text": "Also stopfst du einen Kaugummi rein und rennst los."},
-    {"id": "ente", "minSeconds": 4, "text": "Aber als du zurückkommst, schwimmt eine Ente durchs Wohnzimmer. Du besitzt keine Ente."},
-    {"id": "hammer", "minSeconds": 4, "text": "Also willst du das Rohr freilegen. Ganz vorsichtig. Mit dem Vorschlaghammer."},
-    {"id": "nachbar", "minSeconds": 4, "text": "Aber hinter der Wand sitzt dein Nachbar und isst Spaghetti."},
-    {"id": "blick", "minSeconds": 4, "text": "Er guckt dich an. Du guckst ihn an. Die Ente guckt euch beide an."},
-    {"id": "schief", "minSeconds": 3, "text": "Dann sagt er: Das Bild hängt schief."},
-    {"id": "essen", "minSeconds": 4, "text": "Also esst ihr jetzt jeden Abend zusammen. Ihr habt ja auch nur noch ein Wohnzimmer."},
-    {"id": "ende", "minSeconds": 5, "text": "Und das Bild? Das steht auf dem Boden. Da sieht es sowieso besser aus. Und die Ente zahlt inzwischen Miete."}
+    {
+      "id": "nagel",
+      "text": "Wenn du ein Bild aufhängen willst, brauchst du nur einen Nagel."
+    },
+    {
+      "id": "loch",
+      "text": "Aber der Nagel fällt raus, und jetzt hast du ein Loch."
+    },
+    {
+      "id": "wasser",
+      "text": "Also holst du die Bohrmaschine. Und triffst genau die Wasserleitung."
+    },
+    {
+      "id": "finger",
+      "text": "Also hältst du den Finger drauf. Das klappt super. Du darfst nur nie wieder weg."
+    },
+    {
+      "id": "paket",
+      "text": "Aber es klingelt. Dein Paket. Auf das wartest du seit drei Wochen."
+    },
+    {
+      "id": "kaugummi",
+      "text": "Also stopfst du einen Kaugummi rein und rennst los."
+    },
+    {
+      "id": "ente",
+      "text": "Aber als du zurückkommst, schwimmt eine Ente durchs Wohnzimmer. Du besitzt keine Ente."
+    },
+    {
+      "id": "hammer",
+      "text": "Also willst du das Rohr freilegen. Ganz vorsichtig. Mit dem Vorschlaghammer."
+    },
+    {
+      "id": "nachbar",
+      "text": "Aber hinter der Wand sitzt dein Nachbar und isst Spaghetti."
+    },
+    {
+      "id": "blick",
+      "text": "Er guckt dich an. Du guckst ihn an. Die Ente guckt euch beide an."
+    },
+    {
+      "id": "schief",
+      "text": "Dann sagt er: Das Bild hängt schief."
+    },
+    {
+      "id": "essen",
+      "text": "Also esst ihr jetzt jeden Abend zusammen. Ihr habt ja auch nur noch ein Wohnzimmer."
+    },
+    {
+      "id": "ende",
+      "text": "Und das Bild? Das steht auf dem Boden. Da sieht es sowieso besser aus. Und die Ente zahlt inzwischen Miete."
+    }
   ]
 }

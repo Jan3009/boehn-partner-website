@@ -7,7 +7,9 @@
     "typecheck": "tsc --noEmit",
     "voice": "node --use-env-proxy scripts/voice.mjs && node scripts/normalize.mjs",
     "voice:check": "node scripts/voice.mjs --dry-run",
-    "entwurf": "remotion render Entwurf out/entwurf --sequence --image-format=png"
+    "entwurf": "remotion render Film out/entwurf --sequence --image-format=jpeg --every-nth-frame=60",
+    "sounds": "node scripts/sounds.mjs",
+    "render": "remotion render Film out/film.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

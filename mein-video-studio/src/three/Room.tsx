@@ -203,6 +203,7 @@ export const NeighbourRoom = () => {
         <meshStandardMaterial color="#D1495B" side={2} roughness={0.6} />
       </mesh>
       <pointLight position={[0, 1.88, -0.95]} intensity={5} color="#FFD9A0" distance={5} />
+      <pointLight position={[0.1, 1.4, 0.15]} intensity={0.9} color="#FFF0DC" distance={3} />
     </group>
   );
 };

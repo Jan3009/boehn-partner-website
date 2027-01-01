@@ -21,8 +21,8 @@ drei eigene lustige Ideen vorschlagen.
 - Etwas Kleines vom Anfang kommt am Ende als Pointe zurück.
 - Eigene Ideen und Figuren, keine Nacherzählung der Vorlagen.
 - Skript als Tabelle (Szene, Sprechertext, Bild) zeigen und **Freigabe abwarten**.
-- Danach in `src/script.json` eintragen und jede Szene aus den Bausteinen in
-  `src/three/` bauen (Figuren, Raum, Requisiten).
+- Danach in `src/script.json` eintragen. Jede Szenen-ID bekommt einen Eintrag in
+  `src/scenes.tsx`, gebaut aus `src/three/` (Figuren, Raum, Requisiten).
 
 ## 3. Stimme
 
@@ -34,15 +34,18 @@ drei eigene lustige Ideen vorschlagen.
 - Vor Veröffentlichungen, die Geld bringen sollen, darauf hinweisen, dass der
   ElevenLabs-Tarif gewerbliche Nutzung erlauben muss.
 
+- Danach Geräusche in `scripts/sounds.mjs` an die Szenen anpassen und mit
+  `npm run sounds` erzeugen, kostenlos.
+
 ## 4. Untertitel
 
-Entstehen automatisch aus den Zeitstempeln der Stimme. Szenenlängen passen sich
-an. Prüfen: nichts überdeckt, keine Zeile breiter als der Platz.
+Entstehen automatisch aus den Zeitstempeln der Stimme. Gelbe Wörter stehen unter
+`highlights` in `src/script.json`. Prüfen: nichts überdeckt, keine Zeile breiter als der Platz.
 
 ## 5. Rendern und prüfen
 
 Vor dem fertigen Video je Szene ein Standbild zeigen und **Freigabe abwarten**:
-`npx remotion render Entwurf out/entwurf --sequence --image-format=png`
+`npm run entwurf` rendert alle zwei Sekunden ein Bild nach `out/entwurf/`.
 
 1. `npm run typecheck`, dann das fertige Video rendern.
 2. Mit `ffprobe` prüfen: 1080 × 1920, H.264, yuv420p, Tonspur vorhanden.
