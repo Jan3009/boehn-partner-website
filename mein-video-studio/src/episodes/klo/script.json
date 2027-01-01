@@ -1,0 +1,34 @@
+{
+  "title": "Nur schnell den Abfluss frei machen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {"stability": 0.3}
+  },
+  "highlights": [
+    "Abfluss", "fertig", "scheiß", "Cola", "Mentos", "Nichts", "Schnaps", "Garagentor", "Idee", "Vollidiot",
+    "Drei", "Zwei", "Eins", "verfickte", "hebt", "Decke", "Schlafzimmer", "Anklopfen", "Taube", "Flugzeug",
+    "Hose", "Klo", "Deutschland", "Raketen", "Klobürste", "Weltall", "alle", "Mond", "Endlich", "Besetzt", "verstopft"
+  ],
+  "captions": {
+    "scheiß": "schei*",
+    "verfickte": "verf*ckte"
+  },
+  "scenes": [
+    {"id": "bad", "text": "[excited] Du willst nur schnell den Abfluss frei machen. Einmal pümpeln, zwei Minuten, fertig. Denkst du!"},
+    {"id": "cola", "text": "[annoyed] Aber das scheiß Klo gluckert dich nur an. [excited] Also kippst du Cola rein. Und zwanzig Mentos."},
+    {"id": "schnaps", "text": "[deadpan] Nichts. [excited] Also holst du Bolegs Schnaps. Selbst gebrannt. [deadpan] Der hat schon mal ein Garagentor aufgelöst."},
+    {"id": "sitzen", "text": "[excited] Du setzt dich drauf, damit nichts rausspritzt. [shouting] Ganz schlechte Idee, du Vollidiot!"},
+    {"id": "start", "text": "[whispers] Drei. Zwei. Eins. [shouting] Das verfickte Klo hebt ab!"},
+    {"id": "decke", "text": "[excited] Du fliegst durch die Decke. Und durch Bolegs Schlafzimmer. Er sagt: [annoyed] Anklopfen!"},
+    {"id": "himmel", "text": "[excited] Du überholst eine Taube. Dann ein Flugzeug. Der Pilot grüßt. [shouting] Du hast keine Hose an!"},
+    {"id": "news", "text": "[serious] In den Nachrichten sagen sie: Unbekanntes Klo über Deutschland!"},
+    {"id": "raketen", "text": "[excited] Die Bundeswehr schießt zwei Raketen ab. Du wehrst sie ab. [shouting] Mit der Klobürste!"},
+    {"id": "weltall", "text": "[whispers] Dann ist es still. Du bist im Weltall. [annoyed] Und das Klopapier ist alle."},
+    {"id": "mond", "text": "[shouting] Und jetzt knallst du auch noch auf den scheiß Mond!"},
+    {"id": "haus", "text": "[surprised] Da steht ein Klohäuschen. [shouting] Endlich! [excited] Du rennst hin, du reißt an der Tür."},
+    {"id": "besetzt", "text": "[deadpan] Und von innen quakt es: [shouting] Besetzt!"},
+    {"id": "ende", "text": "[excited] Und zu Hause? Da ruft Boleg an: [deadpan] Dein Abfluss ist immer noch verstopft."}
+  ]
+}

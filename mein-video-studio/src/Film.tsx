@@ -85,7 +85,7 @@ export const Film = ({episode, scenes}: FilmProps) => {
   const shot = shots[scene.id](time - scene.voiceStart, (word, n) => wordTime(scene, word, n));
   const punch = punchAt(scene, time, script.highlights);
   return (
-    <AbsoluteFill style={{background: "linear-gradient(#5DB7EA, #CDEBFA)"}}>
+    <AbsoluteFill style={{background: shot.sky ?? "linear-gradient(#5DB7EA, #CDEBFA)"}}>
       <ThreeCanvas width={width} height={height} shadows camera={{near: 0.1, far: 60}}>
         <Camera shot={shot} time={time} punch={punch} />
         <hemisphereLight args={["#DDF1FF", "#B98B5E", 1.5]} />

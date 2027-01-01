@@ -11,6 +11,8 @@ export type PersonProps = {
   rightHand: Vec3;
   look?: [number, number];
   sitting?: boolean;
+  /** Aus, wenn die Beine in einem Fahrzeug verschwinden. */
+  legs?: boolean;
   shirt: string;
   pants: string;
   hair: string;
@@ -150,6 +152,7 @@ export const Person = ({
   rightHand,
   look = [0, 0],
   sitting = false,
+  legs = true,
   shirt,
   pants,
   hair,
@@ -186,12 +189,16 @@ export const Person = ({
             <Limb from={shoulder} to={elbow} radius={0.062} color={SKIN} />
             <Limb from={elbow} to={hand} radius={0.055} color={SKIN} />
             <Ball position={hand} radius={0.085} color={SKIN} />
+            {legs ? (
+              <>
             <Limb from={[legX, hip - 0.02, 0]} to={[knee[0], knee[1] + 0.06, knee[2]]} radius={0.105} color={pants} />
             <Limb from={knee} to={ankle} radius={0.06} color={SKIN} />
             <Limb from={[ankle[0], ankle[1] + 0.09, ankle[2]]} to={ankle} radius={0.068} color="#F7F4EC" />
             <Ball position={[ankle[0], 0.06, ankle[2] + 0.06]} radius={0.085} scale={[0.9, 0.65, 1.5]} color="#F7F4EC" />
             <Ball position={[ankle[0], 0.02, ankle[2] + 0.06]} radius={0.1} scale={[0.95, 0.25, 1.55]} color="#6B4226" />
             <Limb from={[ankle[0] - 0.07, 0.07, ankle[2] + 0.1]} to={[ankle[0] + 0.07, 0.07, ankle[2] + 0.1]} radius={0.032} color="#6B4226" />
+              </>
+            ) : null}
           </group>
         );
       })}

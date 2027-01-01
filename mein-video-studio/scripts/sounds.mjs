@@ -78,6 +78,17 @@ const helicopter = (at, length) => {
   const soft = lowNoise(0.1);
   add(at, length, 0.5, (t) => soft() * 2 * Math.max(0, sine(13, t)) ** 3 * Math.min(1, t * 3));
 };
+const rocket = (at, length, volume = 0.5) => {
+  const soft = lowNoise(0.07);
+  add(at, length, volume, (t) => (soft() * 2.2 + sine(47, t) * 0.25) * Math.min(1, t * 5));
+};
+const gurgle = (at) => {
+  for (let i = 0; i < 6; i++) add(at + i * 0.13, 0.11, 0.3, (t) => sine(150 + (i % 3) * 60 + t * 1400, t) * Math.sin((Math.PI * t) / 0.11));
+};
+const fizz = (at, length) => add(at, length, 0.13, (t) => noise() * Math.min(1, t * 3));
+const phone = (at) => {
+  for (const offset of [0, 0.45]) add(at + offset, 0.32, 0.13, (t) => sine(t % 0.06 < 0.03 ? 1320 : 1100, t));
+};
 
 const sceneOf = Object.fromEntries(timings.map((s) => [s.id, s.words]));
 /** Zeitpunkt des n-ten Vorkommens eines Wortes in einer Szene. */
@@ -89,7 +100,7 @@ const at = (scene, word, offset = 0, n = 1) => {
 
 /** Folgenspezifisch: wann welches Geräusch kommt und wo die Musik aussetzt. */
 const {default: cues} = await import(`./episodes/${episode}.mjs`);
-const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter});
+const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter, rocket, gurgle, fizz, phone});
 
 // Schnelle Polka mit Schlagzeug; setzt für die Gags kurz aus.
 const pluck = (when, f, volume) => add(when, 0.3, volume, (t) => (sine(f, t) + 0.5 * sine(2 * f, t) + 0.25 * sine(3 * f, t)) * Math.exp(-t * 13));

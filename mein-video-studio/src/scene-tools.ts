@@ -8,6 +8,8 @@ export type Shot = {
   view: ReactNode;
   /** Stärke des Kamerawackelns in Metern. */
   shake?: number;
+  /** CSS-Hintergrund hinter der 3D-Szene, sonst heller Himmel. */
+  sky?: string;
   /** Großer Schriftzug oben im Bild. */
   sign?: string;
   /** Weißes Aufblitzen, 0 bis 1. */
