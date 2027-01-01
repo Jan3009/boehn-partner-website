@@ -1,0 +1,34 @@
+{
+  "title": "Nur schnell grillen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {"stability": 0.3}
+  },
+  "highlights": [
+    "Wurst", "fertig", "scheiß", "Nichts", "Föhn", "Hecke", "Gartenschlauch", "Ente", "Drecksvieh",
+    "Nachbar", "Endlich", "Kartoffelsalat", "Vollidiot", "Salz", "verfickte", "Gartenzaun",
+    "Hubschrauber", "dich", "weiter", "aus", "Augenbrauen", "roh", "Gas", "Rechnung"
+  ],
+  "captions": {
+    "scheiß": "schei*",
+    "verfickte": "verf*ckte"
+  },
+  "scenes": [
+    {"id": "wurst", "text": "[excited] Du willst nur schnell grillen. Eine Wurst, zehn Minuten, fertig. Denkst du!"},
+    {"id": "kohle", "text": "[annoyed] Aber die scheiß Kohle brennt nicht. Du pustest. Du wedelst. [deadpan] Nichts."},
+    {"id": "foehn", "text": "[excited] Also nimmst du den Föhn. Und jetzt brennt die Kohle. Und der Föhn. [shouting] Und die verdammte Hecke!"},
+    {"id": "schlauch", "text": "[excited] Also holst du den Gartenschlauch. Aber da kommt nichts raus, [annoyed] denn die Ente steht drauf."},
+    {"id": "vieh", "text": "[shouting] Geh runter da, du Drecksvieh! [deadpan] Die Ente guckt dich an. Und bleibt stehen."},
+    {"id": "eimer", "text": "[excited] Jetzt kommt auch noch dein Nachbar. Mit einem Eimer! Endlich! [deadpan] Da ist Kartoffelsalat drin."},
+    {"id": "salat", "text": "[shouting] Was soll ich mit Kartoffelsalat, du Vollidiot? [deadpan] Er sagt: Da fehlt Salz."},
+    {"id": "zaun", "text": "[excited] Inzwischen brennt der verfickte Gartenzaun, und über dir kreist ein Hubschrauber."},
+    {"id": "wasser", "text": "[excited] Der wirft tausend Liter Wasser ab. [annoyed] Genau auf dich. [shouting] Das Feuer brennt weiter!"},
+    {"id": "aus", "text": "[deadpan] Dann geht die Ente vom Schlauch. Einfach so. Feuer aus."},
+    {"id": "weg", "text": "[annoyed] Der Garten ist weg. Der Zaun ist weg. Deine Augenbrauen sind auch weg."},
+    {"id": "roh", "text": "[excited] Aber die Wurst? [shouting] Die scheiß Wurst ist innen noch roh!"},
+    {"id": "gas", "text": "[deadpan] Und der Nachbar steht im Qualm und sagt: Nächstes Mal Gas."},
+    {"id": "ende", "text": "[excited] Und die Ente? [laughing] Die schickt dir eine Rechnung für den Einsatz!"}
+  ]
+}

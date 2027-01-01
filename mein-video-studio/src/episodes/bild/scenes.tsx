@@ -1,41 +1,12 @@
 import type {ReactNode} from "react";
-import {BackWall, DinnerTable, Duck, Jet, NeighbourRoom, Picture, Shell, Water} from "./three/Room";
-import {Banknote, Coins, Drill, FrontDoor, Hammer, Nail, Parcel, Sledge, WallHole} from "./three/Props";
-import {Ball, Limb, type Vec3} from "./three/parts";
-import {Person} from "./three/Person";
-
-export type Shot = {
-  camera: Vec3;
-  target: Vec3;
-  fov?: number;
-  view: ReactNode;
-  /** Stärke des Kamerawackelns in Metern. */
-  shake?: number;
-  /** Großer Schriftzug oben im Bild. */
-  sign?: string;
-  /** Weißes Aufblitzen, 0 bis 1. */
-  flash?: number;
-  /** Speedlines am Bildrand. */
-  lines?: boolean;
-};
-
-const hero = {shirt: "#F7F4EC", pants: "#3D5A80", hair: "#5A3420", moustache: true} as const;
-const neighbour = {shirt: "#4F7D4A", pants: "#57483E", hair: "#C9C7C2", glasses: true} as const;
-const courier = {shirt: "#2F6DB5", pants: "#26324A", hair: "#3B2A20", cap: "#2F6DB5"} as const;
+import {BackWall, DinnerTable, Duck, Jet, NeighbourRoom, Picture, Shell, Water} from "../../three/Room";
+import {Banknote, Coins, Drill, FrontDoor, Hammer, Nail, Parcel, Sledge, WallHole} from "../../three/Props";
+import {Ball, Limb, type Vec3} from "../../three/parts";
+import {Person} from "../../three/Person";
+import {boleg, clamp, courier, ease, mix, mixVec, oleg, type SceneFunction, yell} from "../../scene-tools";
 
 /** Die eine Stelle in der Wand, um die sich alles dreht. */
 const SPOT: Vec3 = [-0.3, 1.5, 0];
-
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const ease = (t: number, from: number, to: number) => {
-  const x = clamp((t - from) / (to - from));
-  return x * x * (3 - 2 * x);
-};
-const mix = (a: number, b: number, x: number) => a + (b - a) * x;
-const mixVec = (a: Vec3, b: Vec3, x: number): Vec3 => [mix(a[0], b[0], x), mix(a[1], b[1], x), mix(a[2], b[2], x)];
-
-/** Mundbewegung beim Schreien. */
-const yell = (t: number) => 0.5 + 0.5 * Math.sin(t * 26);
 
 const Room = ({children, broken}: {children: ReactNode; broken?: boolean}) => (
   <>
@@ -51,7 +22,7 @@ const NeighbourAtTable = ({t, talk = 0, look = [-0.5, 0.1]}: {t: number; talk?: 
   const fork: Vec3 = [0.2, 1.0 + bite * 0.14, 0.44];
   return (
     <>
-      <Person position={[0.1, 0.08, -1.45]} mood="trocken" sitting look={look} leftHand={[-0.25, 0.86, 0.42]} rightHand={fork} time={t} talk={talk} {...neighbour} />
+      <Person position={[0.1, 0.08, -1.45]} mood="trocken" sitting look={look} leftHand={[-0.25, 0.86, 0.42]} rightHand={fork} time={t} talk={talk} {...boleg} />
       <Limb from={[0.3, fork[1] + 0.04, -1.0]} to={[0.22, fork[1] + 0.24, -0.96]} radius={0.012} color="#AEB4BB" />
       <DinnerTable position={[0.1, 0, -0.85]} />
     </>
@@ -75,12 +46,6 @@ const Dust = ({t}: {t: number}) => (
   </>
 );
 
-/**
- * t = Sekunden seit dem ersten Wort der Szene,
- * at("Wort", n) = Zeitpunkt, zu dem das n-te Vorkommen des Wortes beginnt.
- */
-type SceneFunction = (t: number, at: (word: string, n?: number) => number) => Shot;
-
 export const SCENES: Record<string, SceneFunction> = {
   nagel: (t, at) => {
     const hit = at("Nagel") + 0.1;
@@ -94,7 +59,7 @@ export const SCENES: Record<string, SceneFunction> = {
         view: (
           <Room>
             <Nail position={[SPOT[0], SPOT[1] + 0.12, 0.05]} />
-            <Person position={[0.25, 0, 0.55]} mood="trocken" look={[-0.9, 0.1]} leftHand={[-0.34, 0.8, 0.2]} rightHand={[0.34, 0.8, 0.2]} time={t} {...hero} />
+            <Person position={[0.25, 0, 0.55]} mood="trocken" look={[-0.9, 0.1]} leftHand={[-0.34, 0.8, 0.2]} rightHand={[0.34, 0.8, 0.2]} time={t} {...oleg} />
           </Room>
         ),
       };
@@ -110,7 +75,7 @@ export const SCENES: Record<string, SceneFunction> = {
         <Room>
           {t > hit ? <Nail position={[SPOT[0], SPOT[1] + 0.12, 0.05]} /> : null}
           {picture}
-          <Person position={[0.25, 0, 0.55]} mood="stolz" look={hitting ? [-0.9, 0.2] : [0, 0]} leftHand={hand} rightHand={[0.34, 0.8, 0.2]} time={t} {...hero} />
+          <Person position={[0.25, 0, 0.55]} mood="stolz" look={hitting ? [-0.9, 0.2] : [0, 0]} leftHand={hand} rightHand={[0.34, 0.8, 0.2]} time={t} {...oleg} />
           <Hammer position={[0.25 + hand[0], hand[1], 0.55 + hand[2]]} rotation={[-0.5 + swing * 1.1, 0.3, 0.15]} />
         </Room>
       ),
@@ -140,7 +105,7 @@ export const SCENES: Record<string, SceneFunction> = {
       view: (
         <Room>
           <WallHole position={SPOT} radius={0.055} />
-          <Person position={[0.35, 0, 0.5]} mood={t > hole ? "wut" : "trocken"} talk={t > hole ? yell(t) : 0} look={t > hole ? [0, 0] : [-1, 0.1]} leftHand={[-0.34, 0.75, 0.15]} rightHand={[0.34, 0.75, 0.15]} time={t} {...hero} />
+          <Person position={[0.35, 0, 0.5]} mood={t > hole ? "wut" : "trocken"} talk={t > hole ? yell(t) : 0} look={t > hole ? [0, 0] : [-1, 0.1]} leftHand={[-0.34, 0.75, 0.15]} rightHand={[0.34, 0.75, 0.15]} time={t} {...oleg} />
         </Room>
       ),
     };
@@ -162,7 +127,7 @@ export const SCENES: Record<string, SceneFunction> = {
         <Room>
           <WallHole position={SPOT} radius={burst ? 0.1 : 0.055} />
           {burst ? <Jet from={SPOT} level={0.02} time={t * 1.5} /> : null}
-          <Person position={[0.35, 0, 0.55]} mood={burst ? "panik" : "stolz"} look={t > start ? [-0.9, 0] : [0, 0]} leftHand={[drill[0] - 0.35 + jitter, drill[1] - 0.06, drill[2] - 0.45]} rightHand={burst ? [0.45, 1.6 + Math.sin(t * 24) * 0.12, 0.1] : [0.34, 0.8, 0.2]} time={t} {...hero} />
+          <Person position={[0.35, 0, 0.55]} mood={burst ? "panik" : "stolz"} look={t > start ? [-0.9, 0] : [0, 0]} leftHand={[drill[0] - 0.35 + jitter, drill[1] - 0.06, drill[2] - 0.45]} rightHand={burst ? [0.45, 1.6 + Math.sin(t * 24) * 0.12, 0.1] : [0.34, 0.8, 0.2]} time={t} {...oleg} />
           <Drill position={[drill[0] + jitter, drill[1], drill[2]]} spin={t * 60} />
         </Room>
       ),
@@ -184,7 +149,7 @@ export const SCENES: Record<string, SceneFunction> = {
           <WallHole position={SPOT} radius={0.1} />
           {t < plug + 0.1 ? <Jet from={SPOT} level={0.08} time={t * 1.5} /> : null}
           <Water level={0.08} />
-          <Person position={[0.25, 0, 0.5]} mood={t < plug + 0.1 ? "panik" : trapped ? "trocken" : "stolz"} look={t < plug ? [-1, 0] : trapped && t < idiot ? [Math.sin((t - trap) * 6), 0] : [0, 0]} leftHand={mixVec([-0.4, 1.1, 0.2], [-0.55, 1.5, -0.42], ease(t, plug - 0.2, plug))} rightHand={thumb ? [0.42, 1.25 + Math.sin(t * 16) * 0.03, 0.28] : [0.32, 0.72, 0.15]} time={t} {...hero} />
+          <Person position={[0.25, 0, 0.5]} mood={t < plug + 0.1 ? "panik" : trapped ? "trocken" : "stolz"} look={t < plug ? [-1, 0] : trapped && t < idiot ? [Math.sin((t - trap) * 6), 0] : [0, 0]} leftHand={mixVec([-0.4, 1.1, 0.2], [-0.55, 1.5, -0.42], ease(t, plug - 0.2, plug))} rightHand={thumb ? [0.42, 1.25 + Math.sin(t * 16) * 0.03, 0.28] : [0.32, 0.72, 0.15]} time={t} {...oleg} />
           {thumb ? <Limb from={[0.67, 1.3 + Math.sin(t * 16) * 0.03, 0.8]} to={[0.67, 1.42 + Math.sin(t * 16) * 0.03, 0.8]} radius={0.032} color="#F0B48C" /> : null}
         </Room>
       ),
@@ -223,7 +188,7 @@ export const SCENES: Record<string, SceneFunction> = {
         <Room>
           <WallHole position={SPOT} radius={0.1} />
           <Water level={0.08} />
-          <Person position={[0.25, 0, 0.5]} mood={angry ? "wut" : heard ? "panik" : "trocken"} talk={angry ? yell(t) : 0} look={angry ? [0, 0] : heard ? [1, 0] : [0, 0]} leftHand={[-0.55, 1.5, -0.42]} rightHand={angry ? [0.42, 1.35 + Math.sin(t * 20) * 0.14, 0.25] : [0.32, 0.72, 0.15]} time={t} {...hero} />
+          <Person position={[0.25, 0, 0.5]} mood={angry ? "wut" : heard ? "panik" : "trocken"} talk={angry ? yell(t) : 0} look={angry ? [0, 0] : heard ? [1, 0] : [0, 0]} leftHand={[-0.55, 1.5, -0.42]} rightHand={angry ? [0.42, 1.35 + Math.sin(t * 20) * 0.14, 0.25] : [0.32, 0.72, 0.15]} time={t} {...oleg} />
         </Room>
       ),
     };
@@ -275,7 +240,7 @@ export const SCENES: Record<string, SceneFunction> = {
               <planeGeometry args={[14, 3.4]} />
               <meshStandardMaterial color="#B9793F" roughness={0.8} />
             </mesh>
-            <Person position={[0.2, 0, 0.75]} rotation={1.0} mood="panik" leftHand={[-0.3, 1.0 + swing * 0.15, 0.35 * swing]} rightHand={[0.3, 1.0 - swing * 0.15, -0.35 * swing]} running time={t * 1.5} {...hero} />
+            <Person position={[0.2, 0, 0.75]} rotation={1.0} mood="panik" leftHand={[-0.3, 1.0 + swing * 0.15, 0.35 * swing]} rightHand={[0.3, 1.0 - swing * 0.15, -0.35 * swing]} running time={t * 1.5} {...oleg} />
           </>
         ),
       };
@@ -287,7 +252,7 @@ export const SCENES: Record<string, SceneFunction> = {
       view: (
         <Room>
           <Ball position={[SPOT[0], SPOT[1], 0.03]} radius={0.12} scale={[1.35 + Math.sin(t * 20) * 0.12, 1.35 + Math.sin(t * 20) * 0.12, 0.6 + away * 0.9]} color="#FF7FB4" roughness={0.3} />
-          <Person position={[0.25 + away * 3.2, 0, 0.75]} rotation={1.2} mood="panik" leftHand={[-0.3, 0.95, 0.3 * swing]} rightHand={[0.3, 0.95, -0.3 * swing]} running time={t * 1.5} {...hero} />
+          <Person position={[0.25 + away * 3.2, 0, 0.75]} rotation={1.2} mood="panik" leftHand={[-0.3, 0.95, 0.3 * swing]} rightHand={[0.3, 0.95, -0.3 * swing]} running time={t * 1.5} {...oleg} />
         </Room>
       ),
     };
@@ -324,7 +289,7 @@ export const SCENES: Record<string, SceneFunction> = {
           <WallHole position={SPOT} radius={0.12} />
           <Jet from={SPOT} level={level} time={t * 1.5} />
           <Picture position={[-0.82, 0.62 + wave, 1.0]} tilt={-0.3 + wave} />
-          <Person position={[x, 0, 0.55]} rotation={t > shock ? 0 : -0.25} mood={shocked ? "panik" : "stolz"} look={shocked ? [-0.6, -0.8] : [0, 0]} leftHand={t > shock ? [-0.4, 1.6 + Math.sin(t * 22) * 0.08, 0.1] : [-0.29, 0.98, 0.36]} rightHand={t > shock ? [0.4, 1.6 - Math.sin(t * 22) * 0.08, 0.1] : [0.29, 0.98, 0.36]} time={t} {...hero} />
+          <Person position={[x, 0, 0.55]} rotation={t > shock ? 0 : -0.25} mood={shocked ? "panik" : "stolz"} look={shocked ? [-0.6, -0.8] : [0, 0]} leftHand={t > shock ? [-0.4, 1.6 + Math.sin(t * 22) * 0.08, 0.1] : [-0.29, 0.98, 0.36]} rightHand={t > shock ? [0.4, 1.6 - Math.sin(t * 22) * 0.08, 0.1] : [0.29, 0.98, 0.36]} time={t} {...oleg} />
           {t > shock ? null : <Parcel position={[x - 0.09, 1.04, 0.94]} rotation={-0.25} />}
           {t > shock ? null : <Duck position={[mix(-1.5, 0.5, clamp((t - duck + 0.5) / 1.9)), level + wave, 1.75]} rotation={wave * 3} />}
           <Water level={level} />
@@ -346,7 +311,7 @@ export const SCENES: Record<string, SceneFunction> = {
         view: (
           <Room>
             <WallHole position={SPOT} radius={0.12} />
-            <Person position={[0.2, 0, 0.6]} mood={close ? "stolz" : "wut"} talk={close ? 0 : yell(t)} leftHand={[-0.2, 1.02 + tremble, 0.3]} rightHand={[0.2, 0.9 + tremble, 0.32]} time={t} {...hero} />
+            <Person position={[0.2, 0, 0.6]} mood={close ? "stolz" : "wut"} talk={close ? 0 : yell(t)} leftHand={[-0.2, 1.02 + tremble, 0.3]} rightHand={[0.2, 0.9 + tremble, 0.32]} time={t} {...oleg} />
             <Sledge position={[0.22, 0.95 + tremble, 0.95]} rotation={[0, 0.5, 0.6]} />
             <Water level={0.3} />
           </Room>
@@ -367,7 +332,7 @@ export const SCENES: Record<string, SceneFunction> = {
         <Room>
           <WallHole position={SPOT} radius={0.12} />
           <group position={[-0.05, 0, 1.05]} rotation={[0, Math.PI - 0.25, 0]}>
-            <Person mood="wut" leftHand={[-0.08, hands[1] - 0.08, hands[2]]} rightHand={[0.08, hands[1] + 0.08, hands[2]]} time={t} {...hero} />
+            <Person mood="wut" leftHand={[-0.08, hands[1] - 0.08, hands[2]]} rightHand={[0.08, hands[1] + 0.08, hands[2]]} time={t} {...oleg} />
             <Sledge position={hands} rotation={[lean, 0, 0]} />
           </group>
           <Water level={0.3} />
@@ -387,7 +352,7 @@ export const SCENES: Record<string, SceneFunction> = {
       view: (
         <Room broken>
           <NeighbourAtTable t={t * 2.4} />
-          <Person position={[-0.62, 0, 0.6]} rotation={0.3} mood="panik" look={[0.2, 0]} leftHand={[-0.34, 0.72, 0.22]} rightHand={[0.34, 0.78, 0.25]} time={t} {...hero} />
+          <Person position={[-0.62, 0, 0.6]} rotation={0.3} mood="panik" look={[0.2, 0]} leftHand={[-0.34, 0.72, 0.22]} rightHand={[0.34, 0.78, 0.25]} time={t} {...oleg} />
           <Sledge position={[-0.28, 0.72, 0.85]} rotation={[0.3, 0.5, -2.5]} />
           <Dust t={t * 1.6 + 0.1} />
         </Room>
@@ -402,7 +367,7 @@ export const SCENES: Record<string, SceneFunction> = {
     const view = (
       <Room broken>
         <NeighbourAtTable t={0} look={[-0.4, 0.1]} />
-        <Person position={[-0.9, 0, 1.0]} mood="panik" look={[0.9, 0.1]} leftHand={[-0.34, 0.72, 0.22]} rightHand={[0.34, 0.78, 0.25]} time={t} {...hero} />
+        <Person position={[-0.9, 0, 1.0]} mood="panik" look={[0.9, 0.1]} leftHand={[-0.34, 0.72, 0.22]} rightHand={[0.34, 0.78, 0.25]} time={t} {...oleg} />
         <Duck position={[0.55, 0.2, 0.75]} rotation={-Math.PI / 2 + (t < depp ? 0.5 * (1 - ease(t, third, third + 0.5)) : 0)} />
       </Room>
     );
@@ -453,7 +418,7 @@ export const SCENES: Record<string, SceneFunction> = {
         view: (
           <Room broken>
             <NeighbourAtTable t={t * 2} look={[-0.6, 0]} />
-            <Person position={[-0.5, 0, 0.75]} mood="wut" talk={yell(t)} leftHand={[-0.45, 1.5 + wave, 0.1]} rightHand={[0.5, 1.5 - wave, -0.05]} time={t} {...hero} />
+            <Person position={[-0.5, 0, 0.75]} mood="wut" talk={yell(t)} leftHand={[-0.45, 1.5 + wave, 0.1]} rightHand={[0.5, 1.5 - wave, -0.05]} time={t} {...oleg} />
             <Duck position={[0.6, 0.2, 0.8]} rotation={-Math.PI / 2 - 0.8} />
           </Room>
         ),
@@ -466,7 +431,7 @@ export const SCENES: Record<string, SceneFunction> = {
       lines: true,
       view: (
         <Room broken>
-          <Person position={[-0.5, 0, 0.6]} mood="wut" talk={yell(t)} leftHand={[-0.42, 1.45 + wave, 0.2]} rightHand={[0.42, 1.45 - wave, 0.2]} time={t} {...hero} />
+          <Person position={[-0.5, 0, 0.6]} mood="wut" talk={yell(t)} leftHand={[-0.42, 1.45 + wave, 0.2]} rightHand={[0.42, 1.45 - wave, 0.2]} time={t} {...oleg} />
         </Room>
       ),
     };
@@ -482,7 +447,7 @@ export const SCENES: Record<string, SceneFunction> = {
       view: (
         <Room broken>
           <NeighbourAtTable t={t * 3} look={[-0.8, 0]} />
-          <Person position={[-0.88, 0.08, -0.82]} rotation={1.15} mood="stolz" sitting look={[0.3, 0]} leftHand={[-0.2, 0.84, 0.4]} rightHand={[0.18, 0.95 + chew * 0.16, 0.42]} time={t} {...hero} />
+          <Person position={[-0.88, 0.08, -0.82]} rotation={1.15} mood="stolz" sitting look={[0.3, 0]} leftHand={[-0.2, 0.84, 0.4]} rightHand={[0.18, 0.95 + chew * 0.16, 0.42]} time={t} {...oleg} />
           <Duck position={[-0.27, 0.76 + Math.abs(Math.sin(t * 8)) * 0.05, -0.68]} rotation={-Math.PI / 2 + Math.sin(t * 4) * 0.3} />
         </Room>
       ),
@@ -512,8 +477,8 @@ export const SCENES: Record<string, SceneFunction> = {
         view: (
           <Room broken>
             <Picture position={[-0.1, 0.46, 1.1]} />
-            <Person position={[-0.55, 0, 0.5]} mood="stolz" look={[0.7, -0.7]} leftHand={[-0.3, 0.78, 0.18]} rightHand={[0.22, 0.98, 0.3]} time={t} {...hero} />
-            <Person position={[0.42, 0, 0.5]} mood="trocken" look={[-0.7, -0.7]} leftHand={[-0.22, 0.98, 0.3]} rightHand={[0.3, 0.78, 0.18]} time={t + 1} {...neighbour} />
+            <Person position={[-0.55, 0, 0.5]} mood="stolz" look={[0.7, -0.7]} leftHand={[-0.3, 0.78, 0.18]} rightHand={[0.22, 0.98, 0.3]} time={t} {...oleg} />
+            <Person position={[0.42, 0, 0.5]} mood="trocken" look={[-0.7, -0.7]} leftHand={[-0.22, 0.98, 0.3]} rightHand={[0.3, 0.78, 0.18]} time={t + 1} {...boleg} />
           </Room>
         ),
       };

@@ -21,33 +21,34 @@ drei eigene lustige Ideen vorschlagen.
 - Etwas Kleines vom Anfang kommt am Ende als Pointe zurück.
 - Eigene Ideen und Figuren, keine Nacherzählung der Vorlagen.
 - Skript als Tabelle (Szene, Sprechertext, Bild) zeigen und **Freigabe abwarten**.
-- Danach in `src/script.json` eintragen. Jede Szenen-ID bekommt einen Eintrag in
-  `src/scenes.tsx`, gebaut aus `src/three/` (Figuren, Raum, Requisiten).
+- Jede Folge hat einen Ordner `src/episodes/<Folge>/` mit `script.json` und
+  `scenes.tsx` (je Szenen-ID ein Eintrag, gebaut aus `src/three/`). Neue Folge in
+  `src/episodes/index.ts` eintragen. Alte Folgen bleiben unverändert.
 
 ## 3. Stimme
 
-- `npm run voice:check` zeigt die Zeichenzahl, kostenlos.
-- `npm run voice` erzeugt die Stimme und **verbraucht ElevenLabs-Credits**.
+- `npm run voice:check -- <Folge>` zeigt die Zeichenzahl, kostenlos.
+- `npm run voice -- <Folge>` erzeugt die Stimme und **verbraucht ElevenLabs-Credits**.
   Nur mit freigegebenem Skript ausführen, nicht für reine Bildänderungen.
 - Schlüssel nie in Chat, Code oder Repo. Fehlt er in der Cloud: sicheres
   Formular für `api.elevenlabs.io`, Header `xi-api-key`.
 - Vor Veröffentlichungen, die Geld bringen sollen, darauf hinweisen, dass der
   ElevenLabs-Tarif gewerbliche Nutzung erlauben muss.
 
-- Danach Geräusche in `scripts/sounds.mjs` an die Szenen anpassen und mit
-  `npm run sounds` erzeugen, kostenlos.
+- Danach Geräusche in `scripts/episodes/<Folge>.mjs` an die Szenen anpassen und mit
+  `npm run sounds -- <Folge>` erzeugen, kostenlos.
 
 ## 4. Untertitel
 
 Entstehen automatisch aus den Zeitstempeln der Stimme. Gelbe Wörter stehen unter
-`highlights` in `src/script.json`. Prüfen: nichts überdeckt, keine Zeile breiter als der Platz.
+`highlights` in der `script.json` der Folge. Prüfen: nichts überdeckt, keine Zeile breiter als der Platz.
 
 ## 5. Rendern und prüfen
 
 Vor dem fertigen Video je Szene ein Standbild zeigen und **Freigabe abwarten**:
-`npm run entwurf` rendert alle zwei Sekunden ein Bild nach `out/entwurf/`.
+`npm run entwurf -- <Folge> out/entwurf` rendert gut 50 Bilder.
 
-1. `npm run typecheck`, dann das fertige Video rendern.
+1. `npm run typecheck`, dann `npm run render -- <Folge> out/<Folge>.mp4`.
 2. Mit `ffprobe` prüfen: 1080 × 1920, H.264, yuv420p, Tonspur vorhanden.
 3. Standbilder aus jeder Szene ansehen: Umbrüche, Ränder, Lesbarkeit. Rechts
    150 px und unten 470 px bleiben frei für die Bedienelemente der Apps.

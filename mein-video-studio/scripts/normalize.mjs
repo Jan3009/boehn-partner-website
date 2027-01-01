@@ -3,14 +3,15 @@
 import {execFileSync} from "node:child_process";
 import {readFileSync, renameSync, writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
+import {voiceDir} from "./episode.mjs";
 
 const VOICE_END = 59.6;
 const MAX_TEMPO = 1.3;
 
 const path = (file) => fileURLToPath(new URL(`../${file}`, import.meta.url));
-const voice = path("public/voice/voice.mp3");
-const temp = path("public/voice/voice-neu.mp3");
-const timingFile = path("public/voice/timings.json");
+const voice = fileURLToPath(new URL("voice.mp3", voiceDir));
+const temp = fileURLToPath(new URL("voice-neu.mp3", voiceDir));
+const timingFile = new URL("timings.json", voiceDir);
 
 const timings = JSON.parse(readFileSync(timingFile, "utf8"));
 const end = timings.at(-1).words.at(-1).end;

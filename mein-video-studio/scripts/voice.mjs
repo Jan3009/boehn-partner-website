@@ -1,10 +1,10 @@
-// Erzeugt aus src/script.json die Sprachausgabe samt Wort-Zeitstempeln.
+// Erzeugt aus src/episodes/<Folge>/script.json die Sprachausgabe samt Wort-Zeitstempeln.
 // Jeder Lauf verbraucht ElevenLabs-Credits. Mit --dry-run nur Zeichen zählen.
 import {mkdir, readFile, writeFile} from "node:fs/promises";
+import {episode, scriptFile, voiceDir} from "./episode.mjs";
 
-const root = new URL("../", import.meta.url);
 const {voice, scenes} = JSON.parse(
-  await readFile(new URL("src/script.json", root), "utf8"),
+  await readFile(scriptFile, "utf8"),
 );
 const text = scenes.map((scene) => scene.text).join(" ");
 
@@ -55,11 +55,11 @@ const timings = scenes.map((scene) => {
   return {id: scene.id, text: scene.text, words};
 });
 
-const target = new URL("public/voice/", root);
-await mkdir(target, {recursive: true});
-await writeFile(new URL("voice.mp3", target), Buffer.from(audio, "base64"));
+await mkdir(voiceDir, {recursive: true});
+await writeFile(new URL("voice.mp3", voiceDir), Buffer.from(audio, "base64"));
 await writeFile(
-  new URL("timings.json", target),
+  new URL("timings.json", voiceDir),
   JSON.stringify(timings, null, 2),
 );
-console.log("Gespeichert in public/voice/");
+console.log(`Gespeichert in public/voice/${episode}/`);
+await import("./normalize.mjs");

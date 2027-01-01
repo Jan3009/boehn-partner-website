@@ -22,6 +22,10 @@ export type PersonProps = {
   /** 0 bis 1, wie weit der Mund beim Sprechen offen ist. */
   talk?: number;
   running?: boolean;
+  /** Ohne Augenbrauen und mit Rußflecken. */
+  burnt?: boolean;
+  /** Dampf aus den Ohren bei Wut. */
+  steam?: boolean;
 };
 
 const SKIN = "#F0B48C";
@@ -77,9 +81,9 @@ const Mouth = ({mood, talk}: {mood: Mood; talk: number}) => {
   );
 };
 
-type HeadProps = Required<Pick<PersonProps, "mood" | "look" | "hair" | "moustache" | "glasses" | "talk">> & {cap?: string; closed: boolean; time: number};
+type HeadProps = Required<Pick<PersonProps, "mood" | "look" | "hair" | "moustache" | "glasses" | "talk">> & {cap?: string; closed: boolean; time: number; burnt: boolean; steam: boolean};
 
-const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time}: HeadProps) => {
+const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time, burnt, steam}: HeadProps) => {
   const skin = mood === "wut" ? "#E2452F" : SKIN;
   const browY = mood === "panik" ? 0.215 : mood === "stolz" ? 0.19 : 0.165;
   const tilt = mood === "panik" ? 0.045 : mood === "stolz" ? -0.012 : mood === "wut" ? -0.045 : 0;
@@ -91,13 +95,17 @@ const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time}: H
           <Ball position={[side * 0.315, 0, 0]} radius={0.07} scale={[0.6, 1, 0.8]} color={skin} />
           <Ball position={[side * 0.27, 0.12, -0.06]} radius={0.13} scale={[0.55, 0.9, 1.2]} color={hair} roughness={0.95} />
           <Eye x={side * 0.088} mood={mood} look={look} closed={closed} />
-          <Limb
-            from={[side * 0.045, browY + tilt, 0.305]}
-            to={[side * 0.14, browY - tilt, 0.272]}
-            radius={0.016}
-            color={hair}
-          />
-          {mood === "wut" ? (
+          {burnt ? (
+            <Ball position={[side * 0.16, side * 0.06 - 0.1, 0.235]} radius={0.045} scale={[1.3, 0.8, 0.35]} color="#4A4643" roughness={1} />
+          ) : (
+            <Limb
+              from={[side * 0.045, browY + tilt, 0.305]}
+              to={[side * 0.14, browY - tilt, 0.272]}
+              radius={0.016}
+              color={hair}
+            />
+          )}
+          {mood === "wut" && steam ? (
             <Ball position={[side * (0.4 + ((time * 1.7) % 1) * 0.3), 0.12 + ((time * 1.7) % 1) * 0.25, 0]} radius={0.05 + ((time * 1.7) % 1) * 0.07} color="#FFFFFF" roughness={1} />
           ) : null}
           {glasses ? (
@@ -151,6 +159,8 @@ export const Person = ({
   time = 0,
   talk = 0,
   running = false,
+  burnt = false,
+  steam = true,
 }: PersonProps) => {
   const hip = 0.5;
   const closed = (mood === "stolz" || mood === "trocken") && time % 2.9 > 2.78;
@@ -163,7 +173,7 @@ export const Person = ({
       <Ball position={[0, hip + 0.03, 0]} radius={0.235} scale={[1, 0.62, 0.88]} color={pants} />
       <Limb from={[0, 1.04, 0]} to={[0, 1.14, 0]} radius={0.085} color={SKIN} />
       <group position={[0, 1.42 + bob, 0.03]} rotation={[0, 0, Math.sin(time * 1.7) * 0.025]}>
-        <Head mood={mood} look={look} hair={hair} moustache={moustache} glasses={glasses} talk={talk} cap={cap} closed={closed} time={time} />
+        <Head mood={mood} look={look} hair={hair} moustache={moustache} glasses={glasses} talk={talk} cap={cap} closed={closed} time={time} burnt={burnt} steam={steam} />
       </group>
       {([[-1, leftHand], [1, rightHand]] as const).map(([side, hand]) => {
         const shoulder: Vec3 = [side * 0.22, 1.0, 0];

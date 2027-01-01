@@ -15,3 +15,5 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   verfickte Paket“). In den Untertiteln die härtesten mit Sternchen, damit die
   Reichweite nicht leidet. Nie gegen Herkunft, Religion, Sexualität o. Ä.
 - Stimme: Liam mit Regieanweisungen wie [shouting] im Skript, nicht Eric.
+- Namen: Die Hauptfigur heißt Oleg, der Nachbar Boleg. Nur nennen, wenn die
+  Szene es braucht, nicht in jedes Video einbauen. Keine Witze über Herkunft.

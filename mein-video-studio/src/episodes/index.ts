@@ -1,0 +1,25 @@
+import type {SceneFunction} from "../scene-tools";
+import {SCENES as bildScenes} from "./bild/scenes";
+import bildScript from "./bild/script.json";
+import {SCENES as grillenScenes} from "./grillen/scenes";
+import grillenScript from "./grillen/script.json";
+
+export type Episode = {
+  script: {
+    highlights: string[];
+    /** Abweichende Schreibweise im Untertitel, zum Beispiel mit Sternchen. */
+    captions: Record<string, string>;
+    scenes: {id: string; text: string}[];
+  };
+  scenes: Record<string, SceneFunction>;
+};
+
+/** Der Name ist zugleich der Ordner unter public/voice/ und die Composition. */
+export const EPISODES = {
+  bild: {script: bildScript, scenes: bildScenes},
+  grillen: {script: grillenScript, scenes: grillenScenes},
+} satisfies Record<string, Episode>;
+
+export type EpisodeName = keyof typeof EPISODES;
+
+export const getEpisode = (name: EpisodeName): Episode => EPISODES[name];

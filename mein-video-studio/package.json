@@ -5,11 +5,12 @@
   "scripts": {
     "studio": "remotion studio",
     "typecheck": "tsc --noEmit",
-    "voice": "node --use-env-proxy scripts/voice.mjs && node scripts/normalize.mjs",
+    "voice": "node --use-env-proxy scripts/voice.mjs",
     "voice:check": "node scripts/voice.mjs --dry-run",
-    "entwurf": "remotion render Film out/entwurf --sequence --image-format=jpeg --every-nth-frame=60",
     "sounds": "node scripts/sounds.mjs",
-    "render": "remotion render Film out/film.mp4"
+    "entwurf": "remotion render --sequence --image-format=jpeg --every-nth-frame=35",
+    "render": "remotion render",
+    "profilbild": "remotion still profilbild out/profilbild.png"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

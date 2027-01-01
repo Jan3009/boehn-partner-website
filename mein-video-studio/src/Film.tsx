@@ -3,21 +3,19 @@ import {useThree} from "@react-three/fiber";
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import type {PerspectiveCamera} from "three";
 import {Captions} from "./Captions";
-import {SCENES, type Shot} from "./scenes";
+import {type EpisodeName, getEpisode} from "./episodes";
+import type {Shot} from "./scene-tools";
 import {colors, fonts} from "./theme";
-import script from "./script.json";
 import {plain, type TimedScene, wordTime} from "./timeline";
 
-export type FilmProps = {scenes: TimedScene[]};
+export type FilmProps = {episode: EpisodeName; scenes: TimedScene[]};
 
 /** Der Schnitt liegt kurz vor dem ersten Wort der neuen Szene. */
 const CUT_LEAD = 0.05;
 
-const highlights = new Set(script.highlights);
-
 /** Schlag auf betonte Wörter: 1 beim Wortbeginn, klingt schnell ab. */
-const punchAt = (scene: TimedScene, time: number) => {
-  const word = scene.words.filter((w) => w.start <= time && highlights.has(plain(w.text))).pop();
+const punchAt = (scene: TimedScene, time: number, highlights: string[]) => {
+  const word = scene.words.filter((w) => w.start <= time && highlights.includes(plain(w.text))).pop();
   return word ? Math.exp(-(time - word.start) * 9) : 0;
 };
 
@@ -78,13 +76,14 @@ const Sign = ({text}: {text: string}) => (
   </div>
 );
 
-export const Film = ({scenes}: FilmProps) => {
+export const Film = ({episode, scenes}: FilmProps) => {
+  const {script, scenes: shots} = getEpisode(episode);
   const {width, height, fps} = useVideoConfig();
   const time = useCurrentFrame() / fps;
   const scene = scenes.filter((s, i) => i === 0 || s.voiceStart - CUT_LEAD <= time).pop();
   if (!scene) return null;
-  const shot = SCENES[scene.id](time - scene.voiceStart, (word, n) => wordTime(scene, word, n));
-  const punch = punchAt(scene, time);
+  const shot = shots[scene.id](time - scene.voiceStart, (word, n) => wordTime(scene, word, n));
+  const punch = punchAt(scene, time, script.highlights);
   return (
     <AbsoluteFill style={{background: "linear-gradient(#5DB7EA, #CDEBFA)"}}>
       <ThreeCanvas width={width} height={height} shadows camera={{near: 0.1, far: 60}}>
@@ -108,9 +107,9 @@ export const Film = ({scenes}: FilmProps) => {
       {shot.lines ? <SpeedLines time={time} /> : null}
       <AbsoluteFill style={{background: "#FFFFFF", opacity: shot.flash ?? 0}} />
       {shot.sign ? <Sign text={shot.sign} /> : null}
-      <Captions words={scene.words} />
-      <Audio src={staticFile("voice/voice.mp3")} />
-      <Audio src={staticFile("voice/sounds.wav")} />
+      <Captions words={scene.words} highlights={script.highlights} spelling={script.captions} />
+      <Audio src={staticFile(`voice/${episode}/voice.mp3`)} />
+      <Audio src={staticFile(`voice/${episode}/sounds.wav`)} />
     </AbsoluteFill>
   );
 };

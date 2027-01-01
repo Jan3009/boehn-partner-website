@@ -1,19 +1,25 @@
-import {Composition} from "remotion";
-import {Film, type FilmProps} from "./Film";
+import {Composition, Still} from "remotion";
+import {EPISODES, type EpisodeName} from "./episodes";
+import {Film} from "./Film";
+import {Avatar} from "./Avatar";
 import {FPS} from "./theme";
 import {loadScenes, TOTAL_SECONDS} from "./timeline";
 
-const defaultProps: FilmProps = {scenes: []};
-
 export const Root = () => (
-  <Composition
-    id="Film"
-    component={Film}
-    defaultProps={defaultProps}
-    calculateMetadata={async () => ({props: {scenes: await loadScenes()}})}
-    durationInFrames={TOTAL_SECONDS * FPS}
-    fps={FPS}
-    width={1080}
-    height={1920}
-  />
+  <>
+    {(Object.keys(EPISODES) as EpisodeName[]).map((episode) => (
+      <Composition
+        key={episode}
+        id={episode}
+        component={Film}
+        defaultProps={{episode, scenes: []}}
+        calculateMetadata={async () => ({props: {episode, scenes: await loadScenes(episode)}})}
+        durationInFrames={TOTAL_SECONDS * FPS}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+    ))}
+    <Still id="profilbild" component={Avatar} width={1080} height={1080} />
+  </>
 );

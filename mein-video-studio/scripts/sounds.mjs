@@ -1,10 +1,10 @@
 // Erzeugt Geräusche und Musik rechnerisch, also ohne fremde Rechte.
-// Die Zeitpunkte hängen an den Szenen aus public/voice/timings.json.
+// Die Zeitpunkte hängen an den Szenen aus public/voice/<Folge>/timings.json.
 import {readFile, writeFile} from "node:fs/promises";
+import {episode, voiceDir} from "./episode.mjs";
 
 const RATE = 44100;
 const SECONDS = 61;
-const voiceDir = new URL("../public/voice/", import.meta.url);
 const timings = JSON.parse(await readFile(new URL("timings.json", voiceDir), "utf8"));
 const mix = new Float32Array(RATE * SECONDS);
 
@@ -70,6 +70,14 @@ const clink = (at) => add(at, 0.25, 0.12, (t) => (sine(3700, t) + sine(5300, t) 
 const cricket = (at, length) => add(at, length, 0.07, (t) => sine(4300, t) * (t % 0.75 < 0.32 ? Math.max(0, sine(28, t)) : 0));
 const coin = (at) => add(at, 0.4, 0.2, (t) => (sine(1976, Math.min(t, 0.07)) * (t < 0.07 ? 1 : 0) + (t >= 0.07 ? sine(2637, t) : 0)) * Math.exp(-t * 8));
 const boom = (at) => add(at, 0.5, 0.45, (t) => sine(95 - t * 60, t) * Math.exp(-t * 9));
+const fire = (at, length, volume = 0.25) => {
+  const soft = lowNoise(0.06);
+  add(at, length, volume, () => soft() * 1.6 + (Math.random() < 0.0009 ? noise() * 2.5 : 0));
+};
+const helicopter = (at, length) => {
+  const soft = lowNoise(0.1);
+  add(at, length, 0.5, (t) => soft() * 2 * Math.max(0, sine(13, t)) ** 3 * Math.min(1, t * 3));
+};
 
 const sceneOf = Object.fromEntries(timings.map((s) => [s.id, s.words]));
 /** Zeitpunkt des n-ten Vorkommens eines Wortes in einer Szene. */
@@ -79,57 +87,15 @@ const at = (scene, word, offset = 0, n = 1) => {
   return match.start + offset;
 };
 
-for (let i = 1; i <= 5; i++) tap(at("nagel", "Nagel", 0.1 + (i * Math.PI) / 13));
-coin(at("nagel", "fertig"));
-plink(at("loch", "fällt", 0.4));
-plink(at("loch", "fällt", 0.52));
-boom(at("loch", "Loch"));
-drill(at("wasser", "triffst"), at("wasser", "Wasserleitung") - at("wasser", "triffst"));
-smash(at("wasser", "Wasserleitung"));
-water(at("wasser", "Wasserleitung"), at("finger", "drauf", 0.1) - at("wasser", "Wasserleitung"), 0.5);
-squish(at("finger", "drauf", -0.05));
-coin(at("finger", "super"));
-boom(at("finger", "du"));
-bell(at("paket", "klingelt"));
-whoosh(at("paket", "Paket", -0.1));
-boom(at("paket", "Paket"));
-boom(at("paket", "Drecksding"));
-whoosh(at("kaugummi", "rein", -0.35));
-squish(at("kaugummi", "rein", -0.1));
-for (let t = at("kaugummi", "los"); t < at("ente", "Aber"); t += 0.105) step(t);
-whoosh(at("kaugummi", "Renn", -0.1));
-water(at("ente", "Aber"), at("ente", "Du") - at("ente", "Aber"), 0.26);
-squeak(at("ente", "Ente"));
-boom(at("ente", "Was"));
-squeak(at("ente", "Ente", 0.3, 2));
-boom(at("hammer", "Scheiß"));
-plink(at("hammer", "vorsichtig", 0.3));
-whoosh(at("hammer", "Vorschlaghammer", 0.7));
-smash(at("hammer", "Vorschlaghammer", 0.95));
-for (const t of [0, 0.25, 0.5, 0.75]) clink(at("nachbar", "frisst", t));
-cricket(at("blick", "Er"), at("blick", "Die") - at("blick", "Er"));
-squeak(at("blick", "Depp"));
-boom(at("schief", "schief"));
-boom(at("wut", "Alter"));
-boom(at("wut", "Welches"));
-smash(at("wut", "Wand"));
-for (let t = 0.2; t < 3.2; t += 0.4) clink(at("essen", "Jetzt", t));
-for (let i = 0; i < 8; i++) coin(at("ende", "zahlt", i * 0.2));
-squeak(at("ende", "Miete", 0.75));
+/** Folgenspezifisch: wann welches Geräusch kommt und wo die Musik aussetzt. */
+const {default: cues} = await import(`./episodes/${episode}.mjs`);
+const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter});
 
 // Schnelle Polka mit Schlagzeug; setzt für die Gags kurz aus.
 const pluck = (when, f, volume) => add(when, 0.3, volume, (t) => (sine(f, t) + 0.5 * sine(2 * f, t) + 0.25 * sine(3 * f, t)) * Math.exp(-t * 13));
 const kick = (when) => add(when, 0.18, 0.3, (t) => sine(120 * Math.exp(-t * 14) + 42, t) * Math.exp(-t * 16));
 const snare = (when) => add(when, 0.12, 0.1, (t) => (noise() + 0.4 * sine(190, t)) * Math.exp(-t * 32));
 const hat = (when) => add(when, 0.04, 0.035, (t) => noise() * Math.exp(-t * 90));
-const silent = [
-  [at("loch", "fällt"), at("loch", "und")],
-  [at("finger", "Du"), at("paket", "Und")],
-  [at("ente", "Du"), at("hammer", "Scheiß")],
-  [at("hammer", "Ganz"), at("hammer", "Mit")],
-  [at("hammer", "Vorschlaghammer", 0.95), at("nachbar", "frisst")],
-  [at("blick", "Er"), at("wut", "Alter")],
-];
 const C = 130.81;
 const chords = [[1, 1.26, 1.5], [1.335, 1.682, 2], [1.5, 1.888, 2.245], [1, 1.26, 1.5]];
 const melody = [4, 5.04, 6, 5.04, 5.34, 5.04, 4.49, 4, 4.49, 5.04, 5.34, 6, 6.73, 6, 5.04, 4.49];
