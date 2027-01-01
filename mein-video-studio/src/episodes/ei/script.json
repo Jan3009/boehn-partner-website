@@ -1,0 +1,103 @@
+{
+  "title": "Nur schnell ein Ei kochen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    }
+  },
+  "highlights": [
+    "Ei",
+    "fertig",
+    "Nichts",
+    "scheiß",
+    "Hammer",
+    "Kettensäge",
+    "weint",
+    "Abrissbirne",
+    "verfickte",
+    "Kratzer",
+    "weich",
+    "knack",
+    "Frühstück",
+    "Dinosaurier",
+    "Mama",
+    "Kühlschrank",
+    "Auto",
+    "Hochhaus",
+    "Scheiße",
+    "pupst",
+    "Rathaus",
+    "Drecksvieh",
+    "dich",
+    "Bäuerchen",
+    "Feuerwehrleiter",
+    "Ente",
+    "wackelt"
+  ],
+  "captions": {
+    "scheiß": "schei*",
+    "Scheiße": "Schei*e",
+    "verfickte": "verf*ckte"
+  },
+  "scenes": [
+    {
+      "id": "topf",
+      "text": "[excited] Du willst nur schnell ein Ei kochen. Vier Minuten, Salz drauf, fertig. Denkst du!"
+    },
+    {
+      "id": "loeffel",
+      "text": "[excited] Du haust mit dem Löffel drauf. [deadpan] Nichts. [annoyed] Der scheiß Löffel ist krumm."
+    },
+    {
+      "id": "hammer",
+      "text": "[excited] Also nimmst du den Hammer. Der Hammer zerbricht. Dann die Kettensäge. [deadpan] Die Kettensäge weint."
+    },
+    {
+      "id": "birne",
+      "text": "[angry] Jetzt wirst du sauer. [shouting] Du holst die Abrissbirne!"
+    },
+    {
+      "id": "kratzer",
+      "text": "[excited] Das Haus ist weg. [shouting] Das verfickte Ei hat nicht mal einen Kratzer!"
+    },
+    {
+      "id": "boleg",
+      "text": "[deadpan] Boleg guckt über den Zaun und fragt: Hart oder weich?"
+    },
+    {
+      "id": "knack",
+      "text": "[whispers] Da macht es knack. Ganz von allein. [shouting] Endlich, Frühstück!"
+    },
+    {
+      "id": "dino",
+      "text": "[excited] Aber da guckt kein Dotter raus. [shouting] Da guckt ein Dinosaurier raus!"
+    },
+    {
+      "id": "mama",
+      "text": "[excited] Er ist klein. Er ist süß. Er sagt: [curious] Mama?"
+    },
+    {
+      "id": "frisst",
+      "text": "[excited] Dann frisst er den Kühlschrank. Dann das Auto. [shouting] Und jetzt ist er so groß wie ein Hochhaus, verdammte Scheiße!"
+    },
+    {
+      "id": "stadt",
+      "text": "[excited] Er trampelt durch die Stadt. [deadpan] Er pupst, und das Rathaus fliegt weg."
+    },
+    {
+      "id": "armee",
+      "text": "[shouting] Die Armee schreit: Wem gehört das Drecksvieh? [deadpan] Und der Dino zeigt auf dich."
+    },
+    {
+      "id": "baeuerchen",
+      "text": "[annoyed] Also musst du jetzt ran. Bäuerchen machen. [deadpan] Mit der Feuerwehrleiter."
+    },
+    {
+      "id": "ende",
+      "text": "[excited] Und Boleg? Der hält dir noch ein Ei hin. [deadpan] Das hier ist von der Ente. [whispers] Und es wackelt schon."
+    }
+  ]
+}

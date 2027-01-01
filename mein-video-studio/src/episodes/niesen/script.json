@@ -1,0 +1,105 @@
+{
+  "title": "Nur schnell niesen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    }
+  },
+  "highlights": [
+    "niesen",
+    "fertig",
+    "Bus",
+    "Idee",
+    "Augen",
+    "Backen",
+    "scheiß",
+    "Kopf",
+    "platzt",
+    "verfickte",
+    "Ballon",
+    "Schnurrbart",
+    "Nasenspray",
+    "Armee",
+    "Keiner",
+    "Ente",
+    "Feder",
+    "Drecksvieh",
+    "kitzelt",
+    "Hatschi",
+    "Häuser",
+    "Mond",
+    "Erde",
+    "Saturn",
+    "arschkalt",
+    "Gesundheit",
+    "Scheiße",
+    "noch"
+  ],
+  "captions": {
+    "scheiß": "schei*",
+    "Scheiße": "Schei*e",
+    "verfickte": "verf*ckte",
+    "arschkalt": "a*schkalt"
+  },
+  "scenes": [
+    {
+      "id": "bus",
+      "text": "[excited] Du musst nur schnell niesen. Taschentuch, hatschi, fertig. Denkst du!"
+    },
+    {
+      "id": "halten",
+      "text": "[annoyed] Aber du sitzt im Bus, und alle gucken. [excited] Also hältst du ihn zurück. [shouting] Ganz schlechte Idee!"
+    },
+    {
+      "id": "backen",
+      "text": "[excited] Erst werden deine Augen groß. Dann deine Backen. [shouting] Dann dein scheiß Kopf!"
+    },
+    {
+      "id": "platzt",
+      "text": "[excited] Du wächst. Und wächst. [shouting] Und dann platzt der verfickte Bus!"
+    },
+    {
+      "id": "ballon",
+      "text": "[excited] Jetzt schwebst du über der Stadt. Wie ein Ballon. [deadpan] Mit Schnurrbart."
+    },
+    {
+      "id": "socke",
+      "text": "[deadpan] Boleg hält dich an der Socke fest und sagt: Nimm doch Nasenspray."
+    },
+    {
+      "id": "armee",
+      "text": "[excited] Die Armee sperrt alles ab. Der General schreit: [shouting] Keiner kitzelt den Mann!"
+    },
+    {
+      "id": "feder",
+      "text": "[excited] Und wer kommt da angeflogen? Die verdammte Ente. Mit einer Feder. [shouting] Nein! Wag es nicht, du Drecksvieh!"
+    },
+    {
+      "id": "hatschi",
+      "text": "[whispers] Sie kitzelt. [gasps] Ha. Haaa. [shouting] Hatschi!"
+    },
+    {
+      "id": "weg",
+      "text": "[excited] Die Häuser fliegen weg. Die Wolken fliegen weg. [deadpan] Der Mond kriegt eine Delle."
+    },
+    {
+      "id": "erde",
+      "text": "[shouting] Und die ganze Erde fliegt aus der Umlaufbahn! [excited] Vorbei am Mars. Vorbei am Saturn."
+    },
+    {
+      "id": "kalt",
+      "text": "[whispers] Alles ist kaputt. Es ist arschkalt. Und ganz still."
+    },
+    {
+      "id": "gesundheit",
+      "text": "[excited] Da klopft dir Boleg auf die Schulter. Endlich sagt er es: [deadpan] Gesundheit."
+    },
+    {
+      "id": "ende",
+      "text": "[whispers] Und du sagst: [shouting] Scheiße, da kommt noch einer!"
+    }
+  ]
+}

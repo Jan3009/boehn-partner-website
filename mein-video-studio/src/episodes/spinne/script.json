@@ -1,0 +1,94 @@
+{
+  "title": "Nur schnell eine Spinne wegmachen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    }
+  },
+  "highlights": [
+    "Spinne",
+    "fertig",
+    "Daneben",
+    "scheiß",
+    "Loch",
+    "Staubsauger",
+    "Ente",
+    "verfickte",
+    "Flammenwerfer",
+    "brennt",
+    "Grillst",
+    "Mistvieh",
+    "Panzer",
+    "Bumm",
+    "Rathaus",
+    "Irrer",
+    "Stadt",
+    "Bundeskanzler",
+    "gewonnen",
+    "nicht",
+    "Kopf",
+    "schnapp",
+    "Drecksvieh"
+  ],
+  "captions": {
+    "scheiß": "schei*",
+    "verfickte": "verf*ckte"
+  },
+  "scenes": [
+    {
+      "id": "wand",
+      "text": "[excited] Da sitzt eine Spinne an der Wand. Nur schnell wegmachen, zehn Sekunden, fertig. Denkst du!"
+    },
+    {
+      "id": "pantoffel",
+      "text": "[excited] Du holst den Pantoffel. Du haust zu. [shouting] Daneben! [annoyed] Jetzt hat der scheiß Fernseher ein Loch."
+    },
+    {
+      "id": "sauger",
+      "text": "[excited] Also nimmst du den Staubsauger. Der saugt den Teppich ein. Die Gardine. [shouting] Und die Ente!"
+    },
+    {
+      "id": "flammen",
+      "text": "[angry] Die verfickte Spinne ist immer noch da! [excited] Also holst du den Flammenwerfer."
+    },
+    {
+      "id": "brand",
+      "text": "[excited] Das Wohnzimmer brennt. Die Küche brennt. [deadpan] Boleg klopft und fragt: Grillst du schon wieder?"
+    },
+    {
+      "id": "panzer",
+      "text": "[shouting] Jetzt reicht es, du Mistvieh! [excited] Du kommst mit dem Panzer."
+    },
+    {
+      "id": "bumm",
+      "text": "[shouting] Bumm! [excited] Das Haus ist weg. [shouting] Bumm! [excited] Die Straße ist weg. [shouting] Bumm! [deadpan] Das Rathaus auch."
+    },
+    {
+      "id": "news",
+      "text": "[serious] Im Fernsehen sagen sie: Irrer mit Schnurrbart zerlegt die ganze Stadt!"
+    },
+    {
+      "id": "kanzler",
+      "text": "[excited] Dann klingelt dein Handy. Der Bundeskanzler! [serious] Er sagt: Haben Sie die Spinne?"
+    },
+    {
+      "id": "sieg",
+      "text": "[excited] Du guckst dich um. Kein Haus, kein Baum, keine Spinne. [shouting] Du hast gewonnen, du geiler Typ!"
+    },
+    {
+      "id": "still",
+      "text": "[whispers] Aber Boleg guckt dich ganz komisch an. Er sagt: Beweg dich nicht."
+    },
+    {
+      "id": "kopf",
+      "text": "[deadpan] Die sitzt auf deinem Kopf."
+    },
+    {
+      "id": "schnapp",
+      "text": "[excited] Und dann macht die Ente schnapp. Und weg ist sie. [shouting] Das hätte sie auch gleich machen können, das Drecksvieh!"
+    }
+  ]
+}

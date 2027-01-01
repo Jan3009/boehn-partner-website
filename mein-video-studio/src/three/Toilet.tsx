@@ -391,13 +391,15 @@ export const Newspaper = ({position, rotation}: {position: Vec3; rotation?: Vec3
   />
 );
 
-export const NewsStudio = ({time, children}: {time: number; children: ReactNode}) => (
+export const NewsStudio = ({time, banner = "KLO-ALARM", screen, children}: {time: number; banner?: string; screen?: ReactNode; children: ReactNode}) => (
   <group>
     <Box size={[7, 5, 0.1]} position={[0, 2.2, -2.2]} color="#1D3A78" />
     {[-2, -1, 0, 1, 2].map((x) => <Box key={x} size={[0.05, 5, 0.05]} position={[x * 1.1, 2.2, -2.1]} color="#3C67B8" />)}
     <Box size={[1.9, 1.5, 0.08]} position={[0.25, 2.45, -1.6]} color="#FFFFFF" />
     <Box size={[1.78, 1.38, 0.08]} position={[0.25, 2.45, -1.57]} color="#6EC0EE" />
-    <Rider position={[0.15 + Math.sin(time * 9) * 0.06, 2.15 + Math.sin(time * 13) * 0.05, -1.35]} rotation={[0, 0.75, -0.2]} scale={0.5} thrust={0.8} time={time} mood="panik" leftHand={[-0.45, 1.6, 0.1]} rightHand={[0.45, 1.6, 0.1]} />
+    {screen ?? (
+      <Rider position={[0.15 + Math.sin(time * 9) * 0.06, 2.15 + Math.sin(time * 13) * 0.05, -1.35]} rotation={[0, 0.75, -0.2]} scale={0.5} thrust={0.8} time={time} mood="panik" leftHand={[-0.45, 1.6, 0.1]} rightHand={[0.45, 1.6, 0.1]} />
+    )}
     <Box size={[2.6, 0.8, 0.5]} position={[0, 0.42, 0.75]} color="#C9D6EA" />
     <Sheet
       size={[1.5, 0.3]}
@@ -408,7 +410,7 @@ export const NewsStudio = ({time, children}: {time: number; children: ReactNode}
         ctx.fillStyle = "#FFFFFF";
         ctx.textAlign = "center";
         ctx.font = "900 92px sans-serif";
-        ctx.fillText("KLO-ALARM", 400, 113);
+        ctx.fillText(banner, 400, 113, 760);
       }}
     />
     {children}

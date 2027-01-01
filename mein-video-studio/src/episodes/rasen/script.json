@@ -1,0 +1,101 @@
+{
+  "title": "Nur schnell den Rasen mähen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    }
+  },
+  "highlights": [
+    "Rasen",
+    "fertig",
+    "Boleg",
+    "Getränkehalter",
+    "Angeber",
+    "Scheiß",
+    "Flugzeugturbine",
+    "Nichts",
+    "Scheiße",
+    "verfickte",
+    "Rakete",
+    "weg",
+    "zieht",
+    "Bremse",
+    "Vollidiot",
+    "Autobahn",
+    "Bayern",
+    "Parkplatz",
+    "Meer",
+    "Welt",
+    "platt",
+    "stolz",
+    "Halm",
+    "Ente",
+    "Millimeter"
+  ],
+  "captions": {
+    "Scheiß": "Schei*",
+    "Scheiße": "Schei*e",
+    "verfickte": "verf*ckte"
+  },
+  "scenes": [
+    {
+      "id": "rasen",
+      "text": "[excited] Du willst nur schnell den Rasen mähen. Eine Runde, fünf Minuten, fertig. Denkst du!"
+    },
+    {
+      "id": "neu",
+      "text": "[annoyed] Aber Boleg hat einen neuen Mäher. Größer. Lauter. Mit Getränkehalter! [angry] Dieser verdammte Angeber!"
+    },
+    {
+      "id": "umbau",
+      "text": "[excited] Also baust du deinen um. Erst ein Motorradmotor. Dann zwei. [shouting] Scheiß drauf, eine Flugzeugturbine!"
+    },
+    {
+      "id": "schnur",
+      "text": "[excited] Du ziehst an der Schnur. [deadpan] Nichts. [excited] Du ziehst nochmal. [shouting] Ach du Scheiße!"
+    },
+    {
+      "id": "los",
+      "text": "[shouting] Das verfickte Ding geht ab wie eine Rakete! [excited] Der Zaun ist weg. Bolegs Haus ist weg!"
+    },
+    {
+      "id": "wanne",
+      "text": "[deadpan] Boleg sitzt in der Badewanne und sagt: Es zieht."
+    },
+    {
+      "id": "bremse",
+      "text": "[excited] Du willst bremsen. [shouting] Da ist keine Bremse, du Vollidiot!"
+    },
+    {
+      "id": "bayern",
+      "text": "[excited] Du mähst die Autobahn. Du mähst einmal quer durch Bayern."
+    },
+    {
+      "id": "berg",
+      "text": "[excited] In den Bergen mähst du die Spitze ab. [deadpan] Jetzt ist der Berg ein Parkplatz."
+    },
+    {
+      "id": "meer",
+      "text": "[excited] Dann kommt das Meer. [shouting] Egal! [excited] Du mähst das Meer. [deadpan] Die Fische gucken blöd."
+    },
+    {
+      "id": "welt",
+      "text": "[excited] Einmal um die ganze Welt. [shouting] Und von hinten krachst du wieder in deinen Garten!"
+    },
+    {
+      "id": "platt",
+      "text": "[excited] Alles ist platt. Sauber gemäht. Du bist stolz wie Bolle."
+    },
+    {
+      "id": "halm",
+      "text": "[deadpan] Da kommt Boleg im Bademantel. Er zeigt auf den Boden. Ein Halm steht noch."
+    },
+    {
+      "id": "ente",
+      "text": "[annoyed] Und auf dem Halm sitzt die Ente. [shouting] Und die rückt keinen Millimeter!"
+    }
+  ]
+}
