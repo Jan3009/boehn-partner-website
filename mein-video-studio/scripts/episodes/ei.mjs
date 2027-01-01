@@ -27,8 +27,8 @@ export default ({at, tap, plink, drill, bell, squish, squeak, whoosh, smash, cli
   rocket(at("frisst", "Und"), 1.2, 0.3);
   boom(at("frisst", "Hochhaus"));
   for (const t of [0, 0.45, 0.9, 1.35]) boom(at("stadt", "Er", t));
-  gurgle(at("stadt", "pupst"));
-  rocket(at("stadt", "pupst"), 0.9, 0.5);
+  gurgle(at("stadt", "pupst", 0.35));
+  rocket(at("stadt", "pupst", 0.35), 0.7, 0.35);
   whoosh(at("stadt", "Rathaus"));
   boom(at("armee", "Wem"));
   plink(at("armee", "dich"));

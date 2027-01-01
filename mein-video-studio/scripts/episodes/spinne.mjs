@@ -18,8 +18,12 @@ export default ({at, tap, plink, squish, squeak, whoosh, smash, cricket, coin, b
   boom(at("panzer", "Jetzt"));
   boom(at("panzer", "Mistvieh"));
   rocket(at("panzer", "Du"), at("bumm", "Bumm") - at("panzer", "Du"), 0.35);
-  for (const n of [1, 2, 3]) smash(at("bumm", "Bumm", 0, n));
-  for (const [word, n] of [["Das", 1], ["Die", 1], ["Das", 2]]) smash(at("bumm", word, 0.1, n));
+  for (const n of [1, 2]) smash(at("bumm", "Bumm", 0, n));
+  // Beim Rathaus leiser, sonst geht der kurze Satz im Knall unter
+  for (const n of [1, 2, 3]) boom(at("bumm", "Bumm", 0, n));
+  smash(at("bumm", "Das", 0.1));
+  smash(at("bumm", "Die", 0.1));
+  boom(at("bumm", "Das", 0.1, 2));
   coin(at("news", "Im"));
   boom(at("news", "Irrer"));
   phone(at("kanzler", "Dann"));

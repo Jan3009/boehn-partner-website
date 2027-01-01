@@ -30,7 +30,8 @@ export default ({at, tap, plink, drill, water, squeak, whoosh, smash, cricket, c
   boom(at("meer", "Egal"));
   plink(at("meer", "blöd", 0.1));
   rocket(at("welt", "Einmal"), at("welt", "krachst") - at("welt", "Einmal"), 0.3);
-  smash(at("welt", "krachst"));
+  whoosh(at("welt", "krachst", -0.3));
+  smash(at("welt", "krachst", 0.35));
   coin(at("platt", "stolz"));
   cricket(at("halm", "Er"), at("ente", "Und") - at("halm", "Er"));
   plink(at("halm", "Halm"));

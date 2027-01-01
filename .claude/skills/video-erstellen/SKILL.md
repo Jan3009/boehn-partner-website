@@ -37,6 +37,8 @@ drei eigene lustige Ideen vorschlagen.
 
 - Danach Geräusche in `scripts/episodes/<Folge>.mjs` an die Szenen anpassen und mit
   `npm run sounds -- <Folge>` erzeugen, kostenlos.
+- Laute Knaller (`smash`, `rocket`) nicht auf kurze oder wichtige Wörter legen,
+  sonst geht der Satz unter. Lieber kurz danach oder `boom` nehmen.
 
 ## 4. Untertitel
 

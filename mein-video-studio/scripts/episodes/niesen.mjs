@@ -12,8 +12,8 @@ export default ({at, tap, plink, squish, squeak, whoosh, smash, cricket, coin, b
   squeak(at("backen", "Kopf"));
   squeak(at("platzt", "wächst"));
   squeak(at("platzt", "wächst", 0, 2));
-  smash(at("platzt", "platzt"));
-  smash(at("platzt", "platzt", 0.15));
+  boom(at("platzt", "platzt"));
+  smash(at("platzt", "Bus", 0.15));
   coin(at("ballon", "Schnurrbart"));
   plink(at("socke", "Nasenspray", 0.5));
   helicopter(at("armee", "Die"), 1.6);
