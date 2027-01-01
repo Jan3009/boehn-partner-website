@@ -1,7 +1,7 @@
 import type {ReactNode} from "react";
 import {boleg, ease, mix, mixVec, oleg, type SceneFunction, yell} from "../../scene-tools";
 import {Ground, Road, Ruins, Skyline, Tank, TownHall} from "../../three/City";
-import {ArmyHelmet, Chainsaw, Counter, Dino, Egg, FireTruck, Fridge, Gust, Kitchen, Pot, Shell, WreckingBall} from "../../three/Dino";
+import {Chainsaw, Counter, Dino, Egg, FireTruck, Fridge, Gust, Kitchen, Pot, Shell, Soldier, WreckingBall} from "../../three/Dino";
 import {Garden, Smoke} from "../../three/Garden";
 import {Car} from "../../three/Mower";
 import {Ball, Box, Limb, type Vec3} from "../../three/parts";
@@ -41,13 +41,6 @@ const Spoon = ({hand, bent}: {hand: Vec3; bent: number}) => (
     <Limb from={[0, -0.06, 0]} to={[0, 0.2, 0]} radius={0.016} color="#C9CED4" />
     <Limb from={[0, 0.2, 0]} to={[-0.2 * bent, 0.2 + 0.18 * (1 - bent * 0.8), 0]} radius={0.016} color="#C9CED4" />
     <Ball position={[-0.25 * bent, 0.24 + 0.2 * (1 - bent * 1.4), 0]} radius={0.075} scale={[0.8, 1.1, 0.35]} color="#C9CED4" roughness={0.2} />
-  </group>
-);
-
-const Soldier = ({position, time, mood = "panik", talk = 0, look}: {position: Vec3; time: number; mood?: PersonProps["mood"]; talk?: number; look?: [number, number]}) => (
-  <group position={position}>
-    <Person mood={mood} talk={talk} steam={false} look={look} leftHand={[-0.25, 1.05, 0.4]} rightHand={[0.25, 1.05, 0.4]} shirt="#5F7A4A" pants="#4C6139" hair="#3B2A1C" time={time} />
-    <ArmyHelmet position={[0, 1.58, 0.02]} />
   </group>
 );
 

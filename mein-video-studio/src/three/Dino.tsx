@@ -1,4 +1,5 @@
 import {Ball, Box, Limb, type Vec3} from "./parts";
+import {Person, type PersonProps} from "./Person";
 
 export type DinoProps = {
   position?: Vec3;
@@ -235,3 +236,10 @@ export const Gust = ({from, t, color = "#C9DB6A"}: {from: Vec3; t: number; color
     </group>
   );
 
+
+export const Soldier = ({position, time, mood = "panik", talk = 0, look}: {position: Vec3; time: number; mood?: PersonProps["mood"]; talk?: number; look?: [number, number]}) => (
+  <group position={position}>
+    <Person mood={mood} talk={talk} steam={false} look={look} leftHand={[-0.25, 1.05, 0.4]} rightHand={[0.25, 1.05, 0.4]} shirt="#5F7A4A" pants="#4C6139" hair="#3B2A1C" time={time} />
+    <ArmyHelmet position={[0, 1.58, 0.02]} />
+  </group>
+);
