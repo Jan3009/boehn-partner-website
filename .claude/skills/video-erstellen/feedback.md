@@ -17,3 +17,12 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
 - Stimme: Liam mit Regieanweisungen wie [shouting] im Skript, nicht Eric.
 - Namen: Die Hauptfigur heißt Oleg, der Nachbar Boleg. Nur nennen, wenn die
   Szene es braucht, nicht in jedes Video einbauen. Keine Witze über Herkunft.
+- Übertreibung: Jedes Video muss völlig eskalieren. Kleiner Alltagsanlass, dann
+  alle paar Sekunden eine Stufe größer, bis zur Katastrophe für Stadt, Land oder
+  Welt. Ideen, die nur nett oder alltäglich lustig sind, gar nicht vorschlagen.
+
+## Ideen auf der Merkliste
+
+Dem Nutzer bisher zu langweilig, nur mit viel stärkerer Eskalation verwenden:
+IKEA (Oleg zieht ein), Friseur („nur die Spitzen“ bei drei Haaren), WLAN neu
+starten (ganze Straße ohne Strom).
