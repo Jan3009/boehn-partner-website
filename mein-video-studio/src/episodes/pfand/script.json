@@ -1,0 +1,107 @@
+{
+  "title": "Nur schnell Pfand wegbringen",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "tail": 2.6
+  },
+  "highlights": [
+    "Eine",
+    "Fünfundzwanzig",
+    "spuckt",
+    "Scheißflasche",
+    "Nö",
+    "neunhundert",
+    "trittst",
+    "zurück",
+    "Wursttheke",
+    "Klopapier",
+    "Piep",
+    "neunundneunzig",
+    "verfickte",
+    "Blechkiste",
+    "Güterzug",
+    "rülpst",
+    "acht",
+    "Hunger",
+    "Filialleiter",
+    "winkt",
+    "Berlin",
+    "Paris",
+    "Zahnstocher",
+    "Mond",
+    "Auto",
+    "verdammte",
+    "Erde",
+    "Magen",
+    "Deutschland",
+    "offen",
+    "Bing",
+    "kotzt",
+    "Milliarden",
+    "Weg",
+    "Ente"
+  ],
+  "captions": {
+    "Scheißflasche": "Schei*flasche",
+    "verfickte": "verf*ckte"
+  },
+  "scenes": [
+    {
+      "id": "weg",
+      "text": "[excited] Du willst nur schnell Pfand wegbringen. Eine Flasche. Fünfundzwanzig Cent!"
+    },
+    {
+      "id": "spuckt",
+      "text": "[excited] Der Automat spuckt sie aus. Du steckst sie rein. Er spuckt sie aus. [shouting] Nimm die Scheißflasche!"
+    },
+    {
+      "id": "noe",
+      "text": "[excited] Der Automat sagt: [deadpan] Nö. [excited] Hinter dir steht Boleg. [shouting] Mit neunhundert Säcken!"
+    },
+    {
+      "id": "tritt",
+      "text": "[angry] Du trittst den Automaten. [shouting] Der Automat tritt zurück!"
+    },
+    {
+      "id": "flug",
+      "text": "[shouting] Du fliegst durch die Wursttheke, durchs Klopapier und aufs Kassenband. [deadpan] Piep! Drei Euro neunundneunzig."
+    },
+    {
+      "id": "zug",
+      "text": "[angry] Jetzt reicht's, du verfickte Blechkiste! [shouting] Du stopfst die Flasche rein. Mit einem Güterzug!"
+    },
+    {
+      "id": "ruelps",
+      "text": "[excited] Der Automat frisst den Zug. Und rülpst. [deadpan] Pfand: acht Cent!"
+    },
+    {
+      "id": "hunger",
+      "text": "[excited] Jetzt hat er Hunger. Er frisst den Supermarkt. Er frisst den Filialleiter. [laughs] Der winkt noch!"
+    },
+    {
+      "id": "paris",
+      "text": "[shouting] Er frisst Berlin. Er frisst Paris. Den Eiffelturm nimmt er als Zahnstocher!"
+    },
+    {
+      "id": "mond",
+      "text": "[shouting] Er frisst den Mond. [deadpan] Kein Pfand! [shouting] Und spuckt ihn aus. Genau auf Bolegs Auto!"
+    },
+    {
+      "id": "magen",
+      "text": "[shouting] Dann frisst er die ganze verdammte Erde. [whispers] Und in seinem Magen? [excited] Steht ganz Deutschland Schlange. [shouting] Und nur eine Kasse ist offen!"
+    },
+    {
+      "id": "bing",
+      "text": "[excited] Da sagt Boleg: [deadpan] Dreh doch mal die Flasche um. [excited] Bing! [shouting] Der Automat kotzt die ganze Welt wieder aus!"
+    },
+    {
+      "id": "ente",
+      "text": "[excited] Und der Pfandbon? [shouting] Achtzig Milliarden Euro! [deadpan] Ein Windstoß. Weg. [excited] Und wer fängt ihn? [shouting] Die verfickte Ente!"
+    }
+  ]
+}

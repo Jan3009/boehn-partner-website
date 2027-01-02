@@ -111,6 +111,23 @@ const glass = (at) => {
     add(at + Math.random() * 0.9, 0.22, 0.09, (t) => sine(f, t) * Math.exp(-t * 20));
   }
 };
+/** Rülpser: tiefer, flatternder Ton. */
+const burp = (at, length) => {
+  let phase = 0;
+  const soft = lowNoise(0.15);
+  add(at, length, 0.7, (t) => {
+    phase += (95 + 25 * sine(2.5, t) - t * 30) / RATE;
+    return (((phase % 1) * 2 - 1) * (0.55 + 0.45 * sine(31, t)) * 0.6 + soft()) * Math.min(1, t * 20) * Math.min(1, (length - t) * 8);
+  });
+};
+const quack = (at) => {
+  let phase = 0;
+  add(at, 0.26, 0.5, (t) => {
+    phase += (520 - t * 700) / RATE;
+    return Math.tanh(4 * Math.sin(2 * Math.PI * phase) + 2 * Math.sin(6 * Math.PI * phase)) * (0.7 + 0.3 * sine(60, t)) * Math.sin((Math.PI * t) / 0.26);
+  });
+};
+const beep = (at) => add(at, 0.22, 0.25, (t) => sine(1900, t));
 /** Abschnitte, in denen Bass und Schlagzeug richtig aufdrehen. */
 const drops = [];
 const drop = (from, to) => drops.push([from, to]);
@@ -125,7 +142,7 @@ const at = (scene, word, offset = 0, n = 1) => {
 
 /** Folgenspezifisch: wann welches Geräusch kommt und wo die Musik aussetzt. */
 const {default: cues} = await import(`./episodes/${episode}.mjs`);
-const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter, rocket, gurgle, fizz, phone, tuba, trumpet, glass, drop});
+const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter, rocket, gurgle, fizz, phone, tuba, trumpet, glass, drop, burp, quack, beep});
 
 // Schnelle Polka mit Schlagzeug; setzt für die Gags kurz aus.
 const pluck = (when, f, volume) => add(when, 0.3, volume, (t) => (sine(f, t) + 0.5 * sine(2 * f, t) + 0.25 * sine(3 * f, t)) * Math.exp(-t * 13));
