@@ -58,6 +58,10 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   `[strong Russian accent]`, Trainingsanzug, Fellmütze, Goldkette, oft ein Bier
   in der Hand, lässt Artikel weg und sagt öfter „Blyat“ (Untertitel `Bly*t`).
   Der Witz ist seine Ruhe im Chaos, keine plumpen Herkunftswitze.
+- Boleg ist auch Russe (Wunsch vom 2.1.2027, ab der Folge nach „Fahrschule“):
+  Stimme Grigorij (`LHRqPC87uHa77HDPRfkd`, kostet doppelt so viele Credits).
+- „Die Brücke ist zu kurz“ fand der Nutzer „sehr geil“: gleiches Tempo, gleicher
+  Look und gleicher Humor sind der Maßstab.
 
 ## Ideen auf der Merkliste
 

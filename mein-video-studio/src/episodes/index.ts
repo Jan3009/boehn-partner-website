@@ -31,6 +31,8 @@ import {SCENES as umzugScenes} from "./umzug/scenes";
 import umzugScript from "./umzug/script.json";
 import {SCENES as bademeisterScenes} from "./bademeister/scenes";
 import bademeisterScript from "./bademeister/script.json";
+import {SCENES as fahrschuleScenes} from "./fahrschule/scenes";
+import fahrschuleScript from "./fahrschule/script.json";
 
 export type Episode = {
   script: {
@@ -64,6 +66,7 @@ export const EPISODES = {
   flieger: {script: fliegerScript, scenes: fliegerScenes},
   umzug: {script: umzugScript, scenes: umzugScenes},
   bademeister: {script: bademeisterScript, scenes: bademeisterScenes},
+  fahrschule: {script: fahrschuleScript, scenes: fahrschuleScenes},
 } satisfies Record<string, Episode>;
 
 export type EpisodeName = keyof typeof EPISODES;
