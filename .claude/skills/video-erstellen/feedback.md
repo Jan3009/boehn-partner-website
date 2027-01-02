@@ -43,6 +43,10 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   Ausreden, todernste Antworten auf absurde Lagen, kurze Stille vor dem Spruch,
   Wendung am Ende. Keine Namen, Logos oder Sprüche der Vorlagen übernehmen,
   keine Herkunftswitze.
+- Beleidigungen dürfen kreativ und lang sein, im breiten Handwerkerton, und die
+  Kollegen zoffen sich untereinander. Jede neue Figur macht die Lage schlimmer,
+  jeder Ärger wird als Geschäft schöngeredet. Nur gegen Dummheit und Pfusch,
+  eigene Sprüche statt übernommener.
 
 ## Ideen auf der Merkliste
 
