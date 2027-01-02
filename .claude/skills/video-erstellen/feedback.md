@@ -20,6 +20,10 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
 - Übertreibung: Jedes Video muss völlig eskalieren. Kleiner Alltagsanlass, dann
   alle paar Sekunden eine Stufe größer, bis zur Katastrophe für Stadt, Land oder
   Welt. Ideen, die nur nett oder alltäglich lustig sind, gar nicht vorschlagen.
+- Nach den ersten sieben Videos (Januar 2027): noch lustiger, noch lauter, noch
+  übertriebener. Die Messlatte sind Klo-Rakete, Spinne, Rasen, Ei und Niesen,
+  jede neue Folge muss darüber liegen. Lauter heißt mehr Gebrüll, Bass und
+  Knaller, ohne dass der Sprechertext untergeht.
 
 ## Ideen auf der Merkliste
 
