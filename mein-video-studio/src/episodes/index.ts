@@ -21,6 +21,8 @@ import {SCENES as parkenScenes} from "./parken/scenes";
 import parkenScript from "./parken/script.json";
 import {SCENES as bauScenes} from "./bau/scenes";
 import bauScript from "./bau/script.json";
+import {SCENES as hausnummerScenes} from "./hausnummer/scenes";
+import hausnummerScript from "./hausnummer/script.json";
 
 export type Episode = {
   script: {
@@ -47,6 +49,7 @@ export const EPISODES = {
   pfand: {script: pfandScript, scenes: pfandScenes},
   parken: {script: parkenScript, scenes: parkenScenes},
   bau: {script: bauScript, scenes: bauScenes},
+  hausnummer: {script: hausnummerScript, scenes: hausnummerScenes},
 } satisfies Record<string, Episode>;
 
 export type EpisodeName = keyof typeof EPISODES;

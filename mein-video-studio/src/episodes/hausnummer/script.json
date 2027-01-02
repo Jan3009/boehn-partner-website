@@ -1,0 +1,117 @@
+{
+  "title": "Falsche Hausnummer",
+  "voice": {
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "cast": {
+      "oleg": "pNInz6obpgDQGcFmaJgB",
+      "chef": "SOYHLrjzK2X1ezoPC6cr",
+      "boleg": "pqHfZKP75CvOlQylNhV4",
+      "kalle": "N2lVS1w4EtoT3dr4eOWO",
+      "erzaehler": "TX3LPaxmHKxFdv7VOQHJ",
+      "kunde": "cjVigY5qzO86Huf0OWal",
+      "nachbar": "nPczCjzI2devNBz1zQrb"
+    },
+    "lead": 0.15,
+    "tail": 2.2
+  },
+  "highlights": [
+    "Bett",
+    "Alles",
+    "Scheiße",
+    "voll",
+    "Mahlzeit",
+    "pennt",
+    "leise",
+    "Ihrer",
+    "meiner",
+    "Zettel",
+    "Haus",
+    "Küche",
+    "Polizist",
+    "raus",
+    "Steckdose",
+    "so"
+  ],
+  "captions": {
+    "Scheiße": "Schei*e",
+    "verficktes": "verf*cktes"
+  },
+  "speakers": {
+    "chef": {
+      "name": "Der Chef",
+      "color": "#FF7B66"
+    },
+    "oleg": {
+      "name": "Oleg",
+      "color": "#FFD92E"
+    },
+    "boleg": {
+      "name": "Boleg",
+      "color": "#8BE36B"
+    },
+    "kalle": {
+      "name": "Kalle",
+      "color": "#FFB04A"
+    },
+    "erzaehler": {
+      "color": "#FFFFFF"
+    },
+    "kunde": {
+      "name": "Der Kunde",
+      "color": "#8FE3FF"
+    },
+    "nachbar": {
+      "name": "Der Nachbar",
+      "color": "#FF9BE0"
+    }
+  },
+  "scenes": [
+    {
+      "id": "bett",
+      "text": "{chef} [shouting] Justin! [suspicious] Warum liegt hier noch einer im Bett?! {pause 0.7}"
+    },
+    {
+      "id": "vorher",
+      "text": "{erzaehler} [deadpan] Drei Stunden vorher. {pause 0.05} {chef} [confident] Hausnummer sechs. Alles raus! {oleg} [unsure] Alles? {chef} [shouting] Alles, verdammte Scheiße! {pause 0.6}"
+    },
+    {
+      "id": "kuehl",
+      "text": "{boleg} [deadpan] Chef, der Kühlschrank ist noch voll. {chef} [cheerful] Nette Kunden! {pause 0.1} {kalle} [bored] Mahlzeit! {pause 0.5}"
+    },
+    {
+      "id": "leise",
+      "text": "{oleg} [quietly] Chef, da pennt einer. {pause 0.1} {chef} [calm] Dann arbeitet leise! {pause 2.1}"
+    },
+    {
+      "id": "telefon",
+      "text": "{kunde} [annoyed] Wo bleiben Sie denn? Ich warte seit drei Stunden! {pause 0.05} {chef} [cheerful] Wir stehen in Ihrer Küche! {pause 0.5}"
+    },
+    {
+      "id": "kueche",
+      "text": "{kunde} [slowly, angry] Ich stehe in meiner Küche. {pause 1.5}"
+    },
+    {
+      "id": "zettel",
+      "text": "{chef} [quietly, serious] Justin. Zeig mal den Zettel. {pause 2.1}"
+    },
+    {
+      "id": "haus",
+      "text": "{nachbar} [screaming] Wo ist mein verficktes Haus?! {pause 0.3} {chef} [cheerful] Glückwunsch! Sie haben jetzt eine offene Küche. {pause 0.7}"
+    },
+    {
+      "id": "polizist",
+      "text": "{nachbar} [furious] Ich bin Polizist! {pause 0.9} {chef} [friendly] Dann gibt's zehn Prozent Beamtenrabatt. {pause 1.1}"
+    },
+    {
+      "id": "neun",
+      "text": "{erzaehler} [deadpan] Zehn Minuten später. {chef} [confident] So. Hausnummer neun. Alles raus! {pause 2.3}"
+    },
+    {
+      "id": "dose",
+      "text": "{kunde} [sad, quiet] Ich wollte nur eine Steckdose. {pause 1.0} {oleg} [nervous] Das war schon so!"
+    }
+  ]
+}

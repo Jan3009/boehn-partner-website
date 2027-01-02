@@ -49,12 +49,12 @@ const Eye = ({x, mood, look, closed, grow}: {x: number; mood: Mood; look: [numbe
   return (
     <group position={[x, 0.07, 0.262]}>
       <Ball position={[0, 0, 0]} radius={size} color="#FFFFFF" roughness={0.25} />
-      <Ball
+      {closed ? <Limb from={[-size * 0.7, -0.01, size * 1.05]} to={[size * 0.7, -0.01, size * 1.05]} radius={0.007} color={DARK} /> : <Ball
         position={[look[0] * 0.03, look[1] * 0.03, size * (mood === "panik" ? 0.86 : 0.72)]}
         radius={mood === "panik" ? 0.024 : 0.034}
         color="#1A1210"
         roughness={0.15}
-      />
+      />}
       {closed ? (
         <Ball position={[0, 0, 0.004]} radius={size * 1.1} color="#E3A57E" />
       ) : mood === "trocken" ? (
