@@ -6,17 +6,25 @@ import {episode, scriptFile, voiceDir} from "./episode.mjs";
 const {voice, scenes} = JSON.parse(
   await readFile(scriptFile, "utf8"),
 );
-const text = scenes.map((scene) => scene.text).join(" ");
-
-console.log(`Stimme: ${voice.name}, Text: ${text.length} Zeichen`);
-if (process.argv.includes("--dry-run")) process.exit(0);
-
 // In der Claude-Cloud ergänzt der Proxy den Schlüssel. Auf dem eigenen
 // Computer kommt er aus der Umgebungsvariable, nie aus einer Datei im Repo.
 const headers = {"Content-Type": "application/json"};
 if (process.env.ELEVENLABS_API_KEY) {
   headers["xi-api-key"] = process.env.ELEVENLABS_API_KEY;
 }
+
+if (voice.cast) {
+  const {parse, recordCast} = await import("./cast.mjs");
+  const lines = scenes.flatMap((scene) => parse(scene.text)).filter(({who}) => who);
+  console.log(`${Object.keys(voice.cast).length} Stimmen, ${lines.length} Zeilen, ${lines.reduce((n, {text}) => n + text.length, 0)} Zeichen`);
+  if (!process.argv.includes("--dry-run")) await recordCast({voice, scenes}, headers);
+  process.exit(0);
+}
+
+const text = scenes.map((scene) => scene.text).join(" ");
+
+console.log(`Stimme: ${voice.name}, Text: ${text.length} Zeichen`);
+if (process.argv.includes("--dry-run")) process.exit(0);
 
 const response = await fetch(
   `https://api.elevenlabs.io/v1/text-to-speech/${voice.id}/with-timestamps?output_format=mp3_44100_128`,

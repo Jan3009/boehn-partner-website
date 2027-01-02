@@ -27,6 +27,10 @@ drei eigene lustige Ideen vorschlagen.
 
 ## 3. Stimme
 
+- Mehrere Stimmen: `voice.cast` im Skript ordnet Figuren Stimmen zu, im Text
+  stehen Marken wie `{oleg} Justin! {justin} Okay! {pause 0.9}`. Jede Zeile wird
+  einzeln gespeichert, unveränderte Zeilen kosten kein zweites Mal. `speakers`
+  legt Namensschild und Untertitelfarbe fest. Vorlage: Folge `bau`.
 - `npm run voice:check -- <Folge>` zeigt die Zeichenzahl, kostenlos.
 - `npm run voice -- <Folge>` erzeugt die Stimme und **verbraucht ElevenLabs-Credits**.
   Nur mit freigegebenem Skript ausführen, nicht für reine Bildänderungen.

@@ -4,7 +4,7 @@ import {type EpisodeName, getEpisode} from "./episodes";
 /** Feste Vorgabe: 1 Minute und 1 Sekunde. */
 export const TOTAL_SECONDS = 61;
 
-export type Word = {text: string; start: number; end: number};
+export type Word = {text: string; start: number; end: number; /** Sprecher, nur bei Folgen mit mehreren Stimmen. */ who?: string};
 export type TimedScene = {
   id: string;
   /** Sekunde, in der das erste Wort der Szene gesprochen wird. */

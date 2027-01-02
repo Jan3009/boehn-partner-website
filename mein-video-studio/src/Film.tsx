@@ -2,7 +2,7 @@ import {ThreeCanvas} from "@remotion/three";
 import {useThree} from "@react-three/fiber";
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import type {PerspectiveCamera} from "three";
-import {Captions} from "./Captions";
+import {Captions, NameTag} from "./Captions";
 import {type EpisodeName, getEpisode} from "./episodes";
 import type {Shot} from "./scene-tools";
 import {colors, fonts} from "./theme";
@@ -107,7 +107,8 @@ export const Film = ({episode, scenes}: FilmProps) => {
       {shot.lines ? <SpeedLines time={time} /> : null}
       <AbsoluteFill style={{background: "#FFFFFF", opacity: shot.flash ?? 0}} />
       {shot.sign ? <Sign text={shot.sign} /> : null}
-      <Captions words={scene.words} highlights={script.highlights} spelling={script.captions} />
+      <Captions words={scene.words} highlights={script.highlights} spelling={script.captions} speakers={script.speakers} />
+      <NameTag scenes={scenes} time={time} speakers={script.speakers} />
       <Audio src={staticFile(`voice/${episode}/voice.mp3`)} />
       <Audio src={staticFile(`voice/${episode}/sounds.wav`)} />
     </AbsoluteFill>

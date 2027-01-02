@@ -19,12 +19,16 @@ import {SCENES as pfandScenes} from "./pfand/scenes";
 import pfandScript from "./pfand/script.json";
 import {SCENES as parkenScenes} from "./parken/scenes";
 import parkenScript from "./parken/script.json";
+import {SCENES as bauScenes} from "./bau/scenes";
+import bauScript from "./bau/script.json";
 
 export type Episode = {
   script: {
     highlights: string[];
     /** Abweichende Schreibweise im Untertitel, zum Beispiel mit Sternchen. */
     captions: Record<string, string>;
+    /** Name und Untertitelfarbe je Sprecher. */
+    speakers?: Record<string, {name?: string; color: string}>;
     scenes: {id: string; text: string}[];
   };
   scenes: Record<string, SceneFunction>;
@@ -42,6 +46,7 @@ export const EPISODES = {
   musik: {script: musikScript, scenes: musikScenes},
   pfand: {script: pfandScript, scenes: pfandScenes},
   parken: {script: parkenScript, scenes: parkenScenes},
+  bau: {script: bauScript, scenes: bauScenes},
 } satisfies Record<string, Episode>;
 
 export type EpisodeName = keyof typeof EPISODES;

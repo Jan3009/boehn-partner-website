@@ -29,9 +29,17 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   Schnitt zurück zum harmlosen Anfang. Die Schlusspointe dabei nicht verraten.
 - Plattformen: dasselbe Video in 1:01 geht parallel auf Instagram, TikTok und
   YouTube Shorts. Keine Extra-Fassungen anbieten.
+- Humor: purer Quatsch, „Hirnverblödung“. Mehrere Figuren, die selbst reden,
+  jede mit eigener Stimme. Dauergags mit kurzen Sprüchen zum Nachmachen
+  („Das war schon so!“, „Okay!“, „Mahlzeit!“). Kein reiner Alltagswitz.
+- Publikum: Erwachsene. Rauchen und Bier sind erlaubt, aber nur bei erwachsenen
+  Figuren, der Azubi raucht nicht.
+- Texte: zu jedem fertigen Video Titel, Beschreibung und 5 Hashtags getrennt für
+  TikTok, Instagram und YouTube Shorts mitschicken, als Kästen zum Kopieren.
 
 ## Ideen auf der Merkliste
 
 Dem Nutzer bisher zu langweilig, nur mit viel stärkerer Eskalation verwenden:
 IKEA (Oleg zieht ein), Friseur („nur die Spitzen“ bei drei Haaren), WLAN neu
-starten (ganze Straße ohne Strom).
+starten (ganze Straße ohne Strom), Liege reservieren, Zahnarzt, Fitnessstudio,
+Mücke im Schlafzimmer.
