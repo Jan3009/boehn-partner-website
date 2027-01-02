@@ -24,6 +24,11 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   übertriebener. Die Messlatte sind Klo-Rakete, Spinne, Rasen, Ei und Niesen,
   jede neue Folge muss darüber liegen. Lauter heißt mehr Gebrüll, Bass und
   Knaller, ohne dass der Sprechertext untergeht.
+- Einstieg: Spannung ab dem allerersten Bild, nie ruhig anfangen. Die erste
+  Sekunde zeigt schon die Katastrophe (Oleg schreit mittendrin), dann harter
+  Schnitt zurück zum harmlosen Anfang. Die Schlusspointe dabei nicht verraten.
+- Plattformen: dasselbe Video in 1:01 geht parallel auf Instagram, TikTok und
+  YouTube Shorts. Keine Extra-Fassungen anbieten.
 
 ## Ideen auf der Merkliste
 
