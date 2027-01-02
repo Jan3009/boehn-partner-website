@@ -47,6 +47,11 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   Kollegen zoffen sich untereinander. Jede neue Figur macht die Lage schlimmer,
   jeder Ärger wird als Geschäft schöngeredet. Nur gegen Dummheit und Pfusch,
   eigene Sprüche statt übernommener.
+- Optik von „bau“ und „hausnummer“ kam nicht gut an. Neue Folgen nutzen
+  `src/three/Folk.tsx` und `src/three/Land.tsx` (Testbilder: `src/LookTest.tsx`),
+  vom Nutzer mit „Das ist besser“ bestätigt. Helme nur für Gags, keine
+  Namensschilder, Untertitel nur weiß und gelb, weicher Rauch, volle Kulissen,
+  und in jeder Einstellung bewegt sich etwas.
 
 ## Ideen auf der Merkliste
 
