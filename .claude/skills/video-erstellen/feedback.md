@@ -36,6 +36,13 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   Figuren, der Azubi raucht nicht.
 - Texte: zu jedem fertigen Video Titel, Beschreibung und 5 Hashtags getrennt für
   TikTok, Instagram und YouTube Shorts mitschicken, als Kästen zum Kopieren.
+- Format: Knubbelfiguren, große Einzelwort-Untertitel und Eskalation bleiben.
+  Kein neuer Look und keine zweite Serie, bis der Nutzer danach fragt; erst
+  sehen, wie das bisherige Format läuft.
+- Dialoghumor nach den Baustellen-Vorlagen: glaubwürdige Situation, faule
+  Ausreden, todernste Antworten auf absurde Lagen, kurze Stille vor dem Spruch,
+  Wendung am Ende. Keine Namen, Logos oder Sprüche der Vorlagen übernehmen,
+  keine Herkunftswitze.
 
 ## Ideen auf der Merkliste
 
