@@ -38,7 +38,7 @@ const windows = (wall: string) => (ctx: CanvasRenderingContext2D) => {
   ctx.fillRect(37, 33, 54, 64);
 };
 
-const WALLS = ["#F2C9A1", "#E8A598", "#A9C7B5", "#F0DA9A", "#B9B6D6"];
+export const WALLS = ["#F2C9A1", "#E8A598", "#A9C7B5", "#F0DA9A", "#B9B6D6"];
 
 export const Building = ({position, size, tone = 0, rotation}: {position: Vec3; size: Vec3; tone?: number; rotation?: Vec3}) => {
   const map = useCanvasTexture([128, 128], windows(WALLS[tone % WALLS.length]), [Math.max(1, Math.round(size[0] / 0.5)), Math.max(1, Math.round(size[1] / 0.6))]);

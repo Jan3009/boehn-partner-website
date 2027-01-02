@@ -28,6 +28,8 @@ export type PersonProps = {
   burnt?: boolean;
   /** Dampf aus den Ohren bei Wut. */
   steam?: boolean;
+  /** Ohne die drei letzten Haare. */
+  bald?: boolean;
   /** Aufblähen: 1 ist normal, Backen 0 bis 1. */
   swell?: {eyes?: number; cheeks?: number; head?: number; body?: number};
 };
@@ -85,9 +87,9 @@ const Mouth = ({mood, talk}: {mood: Mood; talk: number}) => {
   );
 };
 
-type HeadProps = Required<Pick<PersonProps, "mood" | "look" | "hair" | "moustache" | "glasses" | "talk">> & {cap?: string; closed: boolean; time: number; burnt: boolean; steam: boolean; eyes: number; cheeks: number};
+type HeadProps = Required<Pick<PersonProps, "mood" | "look" | "hair" | "moustache" | "glasses" | "talk" | "bald">> & {cap?: string; closed: boolean; time: number; burnt: boolean; steam: boolean; eyes: number; cheeks: number};
 
-const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time, burnt, steam, eyes, cheeks}: HeadProps) => {
+const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time, burnt, steam, eyes, cheeks, bald}: HeadProps) => {
   const skin = mood === "wut" ? "#E2452F" : SKIN;
   const browY = mood === "panik" ? 0.215 : mood === "stolz" ? 0.19 : 0.165;
   const tilt = mood === "panik" ? 0.045 : mood === "stolz" ? -0.012 : mood === "wut" ? -0.045 : 0;
@@ -131,7 +133,7 @@ const Head = ({mood, look, hair, moustache, glasses, talk, cap, closed, time, bu
         </group>
       ) : null}
       {/* Drei tapfere Haare */}
-      {(cap ? [] : [-1, 0, 1]).map((n) => (
+      {(cap || bald ? [] : [-1, 0, 1]).map((n) => (
         <Limb key={n} from={[n * 0.03, 0.34, 0]} to={[n * 0.09, 0.45 - Math.abs(n) * 0.03, 0.02]} radius={0.007} color={hair} />
       ))}
       <Ball position={[0, -0.02, 0.34]} radius={0.068} scale={[1, 0.92, 1]} color={mood === "wut" ? "#C22F20" : "#E8996F"} />
@@ -167,6 +169,7 @@ export const Person = ({
   running = false,
   burnt = false,
   steam = true,
+  bald = false,
   swell = {},
 }: PersonProps) => {
   const {eyes = 1, cheeks = 0, head = 1, body = 1} = swell;
@@ -183,7 +186,7 @@ export const Person = ({
       <Ball position={[0, hip + 0.03, 0]} radius={0.235} scale={[1, 0.62, 0.88]} color={pants} />
       <Limb from={[0, 1.04, 0]} to={[0, 1.14 + puff * 0.28, 0]} radius={0.085} color={SKIN} />
       <group position={[0, 1.42 + bob + puff * 0.28 + (head - 1) * 0.3, 0.03]} rotation={[0, 0, Math.sin(time * 1.7) * 0.025]} scale={head}>
-        <Head mood={mood} look={look} hair={hair} moustache={moustache} glasses={glasses} talk={talk} cap={cap} closed={closed} time={time} burnt={burnt} steam={steam} eyes={eyes} cheeks={cheeks} />
+        <Head mood={mood} look={look} hair={hair} moustache={moustache} glasses={glasses} talk={talk} cap={cap} closed={closed} time={time} burnt={burnt} steam={steam} eyes={eyes} cheeks={cheeks} bald={bald} />
       </group>
       {([[-1, leftHand], [1, rightHand]] as const).map(([side, hand]) => {
         const shoulder: Vec3 = [side * (0.22 + puff * 0.2), 1.0, 0];

@@ -90,6 +90,31 @@ const phone = (at) => {
   for (const offset of [0, 0.45]) add(at + offset, 0.32, 0.13, (t) => sine(t % 0.06 < 0.03 ? 1320 : 1100, t));
 };
 
+/** Blechbläser; `f` in Hertz, leicht schief gespielt. */
+const horn = (at, length, f, volume) => {
+  let phase = 0;
+  add(at, length, volume, (t) => {
+    phase += (f * (1 + 0.012 * sine(6, t) - 0.1 * Math.exp(-t * 18))) / RATE;
+    let tone = 0;
+    for (let n = 1; n <= 8; n++) tone += Math.sin(2 * Math.PI * phase * n) / n ** 0.8;
+    return tone * 0.5 * Math.min(1, t * 25) * Math.min(1, (length - t) * 8);
+  });
+};
+const tuba = (at, length, volume = 0.4) => horn(at, length, 62, volume);
+const trumpet = (at, length, volume = 0.6) => {
+  for (const f of [466, 470, 233]) horn(at, length, f, volume / 2);
+};
+const glass = (at) => {
+  add(at, 0.5, 0.35, (t) => noise() * Math.exp(-t * 14));
+  for (let i = 0; i < 26; i++) {
+    const f = 2200 + Math.random() * 5000;
+    add(at + Math.random() * 0.9, 0.22, 0.09, (t) => sine(f, t) * Math.exp(-t * 20));
+  }
+};
+/** Abschnitte, in denen Bass und Schlagzeug richtig aufdrehen. */
+const drops = [];
+const drop = (from, to) => drops.push([from, to]);
+
 const sceneOf = Object.fromEntries(timings.map((s) => [s.id, s.words]));
 /** Zeitpunkt des n-ten Vorkommens eines Wortes in einer Szene. */
 const at = (scene, word, offset = 0, n = 1) => {
@@ -100,7 +125,7 @@ const at = (scene, word, offset = 0, n = 1) => {
 
 /** Folgenspezifisch: wann welches Geräusch kommt und wo die Musik aussetzt. */
 const {default: cues} = await import(`./episodes/${episode}.mjs`);
-const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter, rocket, gurgle, fizz, phone});
+const silent = cues({at, tap, plink, drill, water, bell, squish, step, squeak, whoosh, smash, clink, cricket, coin, boom, fire, helicopter, rocket, gurgle, fizz, phone, tuba, trumpet, glass, drop});
 
 // Schnelle Polka mit Schlagzeug; setzt für die Gags kurz aus.
 const pluck = (when, f, volume) => add(when, 0.3, volume, (t) => (sine(f, t) + 0.5 * sine(2 * f, t) + 0.25 * sine(3 * f, t)) * Math.exp(-t * 13));
@@ -114,6 +139,12 @@ const BEAT = 60 / 164;
 for (let beat = 0; beat * BEAT < SECONDS - 0.5; beat++) {
   const when = beat * BEAT;
   if (silent.some(([from, to]) => when >= from && when < to)) continue;
+  if (drops.some(([from, to]) => when >= from && when < to)) {
+    const root = (C / 2) * chords[Math.floor(beat / 4) % 4][0];
+    add(when, 0.22, 0.75, (t) => sine(130 * Math.exp(-t * 16) + 46, t) * Math.exp(-t * 11));
+    add(when + BEAT / 2, BEAT / 2, 0.2, (t) => Math.tanh(3 * sine(root, t)) * Math.exp(-t * 5));
+    if (beat % 2) for (const late of [0, 0.012]) add(when + late, 0.14, 0.2, (t) => noise() * Math.exp(-t * 26));
+  }
   const chord = chords[Math.floor(beat / 4) % 4];
   if (beat % 2 === 0) {
     kick(when);

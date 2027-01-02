@@ -1,0 +1,108 @@
+{
+  "title": "Nur schnell Musik hören",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "tail": 4
+  },
+  "highlights": [
+    "Musik",
+    "Denkst",
+    "Leiser",
+    "Fick",
+    "recht",
+    "zehn",
+    "platzen",
+    "Gebiss",
+    "Tuba",
+    "Drecksack",
+    "Stadion",
+    "Alle",
+    "Scheiß",
+    "Atomkraftwerk",
+    "Bumm",
+    "hüpft",
+    "twerken",
+    "Kühe",
+    "tanzt",
+    "Spagat",
+    "Ratsch",
+    "verfickten",
+    "Kreis",
+    "Vulkan",
+    "Konfetti",
+    "Aliens",
+    "Ruhestörung",
+    "elf",
+    "platzt",
+    "kündige",
+    "dunkel",
+    "Klappstuhl",
+    "Geht",
+    "Ente",
+    "Trompete"
+  ],
+  "captions": {
+    "Fick": "F*ck",
+    "Scheiß": "Schei*",
+    "verfickten": "verf*ckten"
+  },
+  "scenes": [
+    {
+      "id": "radio",
+      "text": "[excited] Du willst nur schnell ein bisschen Musik hören. [whispers] Ganz leise. [shouting] Denkst du!"
+    },
+    {
+      "id": "leiser",
+      "text": "[excited] Boleg klopft an die Wand: [annoyed] Leiser! [angry] Leiser? [shouting] Fick dich, Boleg! Jetzt erst recht!"
+    },
+    {
+      "id": "zehn",
+      "text": "[shouting] Du drehst auf zehn. Die Fenster platzen. Bolegs Gebiss tanzt aus dem Glas!"
+    },
+    {
+      "id": "tuba",
+      "text": "[excited] Da holt Boleg eine Tuba. [angry] Ach, so läuft das, du Drecksack?"
+    },
+    {
+      "id": "boxen",
+      "text": "[excited] Du klaust die Boxen vom Stadion. Alle! [shouting] Du steckst den Scheiß ans Atomkraftwerk!"
+    },
+    {
+      "id": "bumm",
+      "text": "[shouting] Bumm! Die Straße hüpft. Die Hochhäuser twerken. Die Kühe fliegen im Takt!"
+    },
+    {
+      "id": "tanz",
+      "text": "[excited] Die Polizei kommt. Und tanzt. Die Armee kommt. Und tanzt. [shouting] Der Bundeskanzler macht einen Spagat. Ratsch!"
+    },
+    {
+      "id": "berge",
+      "text": "[shouting] Die verfickten Berge springen im Kreis! Der Vulkan kotzt Konfetti!"
+    },
+    {
+      "id": "aliens",
+      "text": "[excited] Dann landen die Aliens. Mit einem Zettel: [deadpan] Ruhestörung!"
+    },
+    {
+      "id": "elf",
+      "text": "[angry] Ruhestörung? [shouting] Du drehst auf elf! Die Aliens platzen. Der Mond platzt. [deadpan] Die Sonne sagt: Ich kündige!"
+    },
+    {
+      "id": "dunkel",
+      "text": "[whispers] Alles dunkel. Alles still. Nur du, Boleg und ein Klappstuhl im Weltall."
+    },
+    {
+      "id": "geht",
+      "text": "[whispers] Boleg guckt dich an und sagt: [deadpan] Geht doch."
+    },
+    {
+      "id": "ente",
+      "text": "[whispers] Und dann holt die Ente ihre Trompete raus."
+    }
+  ]
+}
