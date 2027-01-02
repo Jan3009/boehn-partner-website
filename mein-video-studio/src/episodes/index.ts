@@ -25,6 +25,12 @@ import {SCENES as hausnummerScenes} from "./hausnummer/scenes";
 import hausnummerScript from "./hausnummer/script.json";
 import {SCENES as brueckeScenes} from "./bruecke/scenes";
 import brueckeScript from "./bruecke/script.json";
+import {SCENES as fliegerScenes} from "./flieger/scenes";
+import fliegerScript from "./flieger/script.json";
+import {SCENES as umzugScenes} from "./umzug/scenes";
+import umzugScript from "./umzug/script.json";
+import {SCENES as bademeisterScenes} from "./bademeister/scenes";
+import bademeisterScript from "./bademeister/script.json";
 
 export type Episode = {
   script: {
@@ -55,6 +61,9 @@ export const EPISODES = {
   bau: {script: bauScript, scenes: bauScenes},
   hausnummer: {script: hausnummerScript, scenes: hausnummerScenes},
   bruecke: {script: brueckeScript, scenes: brueckeScenes},
+  flieger: {script: fliegerScript, scenes: fliegerScenes},
+  umzug: {script: umzugScript, scenes: umzugScenes},
+  bademeister: {script: bademeisterScript, scenes: bademeisterScenes},
 } satisfies Record<string, Episode>;
 
 export type EpisodeName = keyof typeof EPISODES;

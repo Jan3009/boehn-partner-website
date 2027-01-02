@@ -13,12 +13,18 @@ export const customer = {shirt: "#B5838D", pants: "#4A4E69", hair: "#D8D4CE", gl
 const ASLEEP = 2.85;
 
 /** Einfamilienhaus mit großer Hausnummer. */
-export const House = ({position, number, color = "#F0DA9A", roof = "#B5523B", fall = 0}: {position: Vec3; number?: string; color?: string; roof?: string; fall?: number}) => (
+export const Roof = ({color = "#B5523B", position, rotation}: {color?: string; position?: Vec3; rotation?: Vec3}) => (
+  <group position={position} rotation={rotation}>
+    <Box size={[3.7, 0.16, 1.9]} position={[0, 3.0, 0.62]} rotation={[0.72, 0, 0]} color={color} />
+    <Box size={[3.7, 0.16, 1.9]} position={[0, 3.0, -0.62]} rotation={[-0.72, 0, 0]} color={color} />
+    <Box size={[0.4, 0.9, 0.4]} position={[1.0, 3.5, 0]} color="#8B5A4A" />
+  </group>
+);
+
+export const House = ({position, number, color = "#F0DA9A", roof = "#B5523B", fall = 0, bare = false}: {position: Vec3; /** Ohne Dach und Schornstein. */ bare?: boolean; number?: string; color?: string; roof?: string; fall?: number}) => (
   <group position={position} rotation={[-fall * 1.45, 0, 0]}>
     <Box size={[3.2, 2.5, 2]} position={[0, 1.25, 0]} color={color} />
-    <Box size={[3.7, 0.16, 1.9]} position={[0, 3.0, 0.62]} rotation={[0.72, 0, 0]} color={roof} />
-    <Box size={[3.7, 0.16, 1.9]} position={[0, 3.0, -0.62]} rotation={[-0.72, 0, 0]} color={roof} />
-    <Box size={[0.4, 0.9, 0.4]} position={[1.0, 3.5, 0]} color="#8B5A4A" />
+    {bare ? null : <Roof color={roof} />}
     <Box size={[0.85, 1.7, 0.08]} position={[0, 0.85, 1.02]} color="#7C4B22" />
     <Ball position={[0.3, 0.85, 1.09]} radius={0.05} color="#E8C14D" />
     {[-1.05, 1.05].map((x) => (

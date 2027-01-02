@@ -1,0 +1,96 @@
+{
+  "title": "Oleg hilft beim Umzug",
+  "look": "neu",
+  "voice": {
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "cast": {
+      "oleg": "v9e5F9pKWRDItizJqtVi",
+      "chef": "SOYHLrjzK2X1ezoPC6cr",
+      "boleg": "pqHfZKP75CvOlQylNhV4",
+      "justin": "bIHbv24MWmeRgasZH58o",
+      "kalle": "N2lVS1w4EtoT3dr4eOWO",
+      "erzaehler": "TX3LPaxmHKxFdv7VOQHJ",
+      "polizei": "nPczCjzI2devNBz1zQrb"
+    },
+    "lead": 0.15,
+    "tail": 2.4
+  },
+  "highlights": [
+    "Autobahn",
+    "blyat",
+    "Blyat",
+    "alles",
+    "Klavier",
+    "Profis",
+    "tragbar",
+    "Vase",
+    "Garantie",
+    "Sofa",
+    "Tür",
+    "Lauchstange",
+    "Mahlzeit",
+    "Kram",
+    "Haus",
+    "Genehmigung",
+    "Balkon",
+    "Köpfe",
+    "alte",
+    "vorher",
+    "Euro"
+  ],
+  "captions": {
+    "blyat": "bly*t",
+    "Blyat": "Bly*t",
+    "Scheißkram": "Schei*kram",
+    "Arschkrampe": "A*schkrampe"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "{boleg} [screaming] Warum fährt mein Haus auf der Autobahn?! {pause 0.2} {oleg} [strong Russian accent] [deadpan] Oh, blyat. Du hast gesagt: alles mitnehmen. {pause 0.5}"
+    },
+    {
+      "id": "klavier",
+      "text": "{erzaehler} [deadpan] Eine Stunde vorher. {boleg} [worried] Vorsicht! Das Klavier ist von meiner Oma! {chef} [confident] Ganz ruhig. Wir sind Profis. {pause 1.3}"
+    },
+    {
+      "id": "tragbar",
+      "text": "{oleg} [strong Russian accent] [satisfied] Jetzt ist Klavier tragbar. {pause 0.5}"
+    },
+    {
+      "id": "vase",
+      "text": "{boleg} [panicked] Die Vase ist dreihundert Jahre alt! {oleg} [strong Russian accent] [calm] Dann ist Garantie schon weg. {pause 1.0}"
+    },
+    {
+      "id": "sofa",
+      "text": "{justin} [shouting] Chef! Das Sofa passt nicht durch die Tür! {chef} [shouting] Dann mach die Tür breiter, du Lauchstange! {pause 1.2}"
+    },
+    {
+      "id": "mahlzeit",
+      "text": "{kalle} [bored] Mahlzeit! {pause 0.9}"
+    },
+    {
+      "id": "haus",
+      "text": "{boleg} [desperate] Das ist doch viel zu viel Scheißkram! {oleg} [strong Russian accent] [calm] Egal. Wir nehmen Haus. {pause 1.8}"
+    },
+    {
+      "id": "polizei",
+      "text": "{polizei} [stern] Haben Sie dafür eine Genehmigung?! {pause 0.2} {chef} [proud] Nein. Aber einen Balkon! {pause 0.7}"
+    },
+    {
+      "id": "bruecke",
+      "text": "{chef} [shouting] Köpfe einziehen! {pause 1.7}"
+    },
+    {
+      "id": "adresse",
+      "text": "{oleg} [strong Russian accent] [satisfied] So. Neue Adresse. {pause 0.3} {boleg} [screaming] Das ist die alte Adresse, du Arschkrampe! {pause 1.0}"
+    },
+    {
+      "id": "ende",
+      "text": "{oleg} [strong Russian accent] [cheerful] Bitte schön. Alles wie vorher. {pause 0.5} {chef} [friendly] Macht zweitausend Euro. Plus Klavier."
+    }
+  ]
+}

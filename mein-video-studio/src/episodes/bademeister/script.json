@@ -1,0 +1,92 @@
+{
+  "title": "Oleg ist Bademeister",
+  "look": "neu",
+  "voice": {
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "cast": {
+      "oleg": "v9e5F9pKWRDItizJqtVi",
+      "chef": "SOYHLrjzK2X1ezoPC6cr",
+      "boleg": "pqHfZKP75CvOlQylNhV4",
+      "kalle": "N2lVS1w4EtoT3dr4eOWO",
+      "erzaehler": "TX3LPaxmHKxFdv7VOQHJ",
+      "hai": "JBFqnCBsd6RMkjVDRZzb"
+    },
+    "lead": 0.15,
+    "tail": 2.6
+  },
+  "highlights": [
+    "Stöpsel",
+    "blyat",
+    "Blyat",
+    "Bademeister",
+    "Termin",
+    "warm",
+    "Kalle",
+    "nicht",
+    "Dach",
+    "Arschbombe",
+    "ertrinke",
+    "Kinderbecken",
+    "Hai",
+    "Zehnerkarte",
+    "Bier",
+    "raus",
+    "Geld",
+    "Parkplatz"
+  ],
+  "captions": {
+    "blyat": "bly*t",
+    "Blyat": "Bly*t",
+    "Arschbombe": "A*schbombe",
+    "Pisser": "P*sser"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "{chef} [shouting, furious] Wer hat hier den Stöpsel gezogen?! {pause 0.2} {oleg} [strong Russian accent] [deadpan] Oh, blyat. War das Stöpsel? {pause 0.5}"
+    },
+    {
+      "id": "meister",
+      "text": "{erzaehler} [deadpan] Eine Stunde vorher. {oleg} [strong Russian accent] [announcing, bored] Hier ist Bademeister. Ertrinken nur mit Termin. {pause 0.5}"
+    },
+    {
+      "id": "warm",
+      "text": "{boleg} [pleased] Ach, hier ist es ja schön warm! {pause 0.3} {kalle} [relieved sigh] Bitte schön. {pause 0.9} {boleg} [screaming] Du Pisser! {pause 0.3}"
+    },
+    {
+      "id": "dach",
+      "text": "{boleg} [curious] Darf man hier vom Beckenrand springen? {oleg} [strong Russian accent] [strict] Nein! Nur vom Dach. {pause 0.5}"
+    },
+    {
+      "id": "bombe",
+      "text": "{chef} [screaming] Arschbombe! {pause 2.0}"
+    },
+    {
+      "id": "ertrinken",
+      "text": "{boleg} [screaming] Hilfe! Ich ertrinke! {pause 0.1} {oleg} [strong Russian accent] [annoyed] Steh auf, du Badekappe. Ist Kinderbecken. {pause 0.6}"
+    },
+    {
+      "id": "hai",
+      "text": "{boleg} [screaming] Da ist ein Hai! Ein Hai! {pause 0.1} {oleg} [strong Russian accent] [calm] Ganz ruhig. Hai hat Zehnerkarte. {pause 0.7}"
+    },
+    {
+      "id": "bier",
+      "text": "{oleg} [strong Russian accent] [shocked] Blyat! Mein Bier ist reingefallen! {pause 0.3} {oleg} [strong Russian accent] [determined] Wasser muss raus. {pause 1.0}"
+    },
+    {
+      "id": "strudel",
+      "text": "{boleg} [screaming] Hilfe! {pause 2.6}"
+    },
+    {
+      "id": "geld",
+      "text": "{hai} [deadpan, dry] Ich will mein Geld zurück. {pause 0.7}"
+    },
+    {
+      "id": "ende",
+      "text": "{chef} [furious] Und was machen wir jetzt ohne Wasser, du Vollpfosten?! {pause 0.3} {oleg} [strong Russian accent] [happy] Bier ist gerettet. Rest ist jetzt Parkplatz."
+    }
+  ]
+}

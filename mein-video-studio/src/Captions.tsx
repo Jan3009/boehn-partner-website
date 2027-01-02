@@ -26,7 +26,7 @@ export const Captions = ({words, highlights, spelling, speakers}: CaptionsProps)
         width: "100%",
         textAlign: "center",
         fontFamily: fonts.caption,
-        fontSize: Math.min(strong ? 150 : 118, 1480 / text.length),
+        fontSize: Math.min(strong ? 150 : 118, 1380 / text.length),
         textTransform: "uppercase",
         color: (word.who && speakers?.[word.who]?.color) || (strong ? colors.yellow : colors.white),
         WebkitTextStroke: `22px ${colors.outline}`,

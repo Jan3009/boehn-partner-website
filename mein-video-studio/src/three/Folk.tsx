@@ -165,7 +165,7 @@ export type Look = {
   shirtPattern?: Pattern;
   sleeves?: "kurz" | "lang" | "ohne";
   trousers: string;
-  outfit: "latzhose" | "weste" | "traeger" | "hoodie" | "anzug" | "strick" | "trainingsanzug";
+  outfit: "latzhose" | "weste" | "traeger" | "hoodie" | "anzug" | "strick" | "trainingsanzug" | "nackt";
   goldTooth?: boolean;
   cap?: string;
   smokes?: "kippe" | "zigarre";
@@ -189,6 +189,8 @@ export type FolkProps = {
   rightGrip?: Grip;
   /** Gegenstand in der Hand, Ursprung am Handgelenk. */
   leftItem?: ReactNode;
+  /** Sitzt am Kopf und dreht sich mit. */
+  headItem?: ReactNode;
   rightItem?: ReactNode;
   /** Schrittphase im Bogenmaß, ohne Angabe steht die Figur. */
   walk?: number;
@@ -320,8 +322,8 @@ const Head = ({look, face, talk, eyes, time, wink}: {look: Look; face: Face; tal
         const a = 1.45 + i * 0.16;
         return <Ball key={`${s}${i}`} position={[s * Math.sin(a) * 0.262, 0.035 + random(i, 3.7) * 0.06, Math.cos(a) * 0.245]} radius={0.052} scale={[0.8, 1.15, 1]} color={look.hair} roughness={1} />;
       })) : null}
-      {look.hairdo === "scheitel" ? <mesh position={[0, 0.035, -0.025]} rotation={[-0.42, 0, 0]} scale={[1.1, 1.1, 1.06]} castShadow><sphereGeometry args={[0.277, 32, 18, 0, Math.PI * 2, 0, Math.PI * 0.47]} /><meshStandardMaterial color={look.hair} roughness={1} side={2} /></mesh> : null}
-      {look.hairdo === "scheitel" ? Array.from({length: 11}, (_, i) => <Tube key={i} points={[[-0.19, 0.17 + (i % 3) * 0.01, 0.13 - i * 0.032], [-0.05, 0.315, 0.13 - i * 0.032], [0.13, 0.27, 0.12 - i * 0.032], [0.225, 0.13, 0.08 - i * 0.03]]} radius={0.026} color={look.hair} />) : null}
+      {look.hairdo === "scheitel" ? <mesh position={[0, 0.035, -0.012]} rotation={[-0.42, 0, 0]} scale={[1.07, 1.1, 1.12]} castShadow><sphereGeometry args={[0.277, 32, 18, 0, Math.PI * 2, 0, Math.PI * 0.47]} /><meshStandardMaterial color={look.hair} roughness={1} side={2} /></mesh> : null}
+      {look.hairdo === "scheitel" ? <group scale={[1.06, 1.1, 1.12]}>{Array.from({length: 13}, (_, i) => <Tube key={i} points={[[-0.19, 0.17 + (i % 3) * 0.01, 0.13 - i * 0.032], [-0.05, 0.315, 0.13 - i * 0.032], [0.13, 0.27, 0.12 - i * 0.032], [0.225, 0.13, 0.08 - i * 0.03]]} radius={0.026} color={look.hair} />)}</group> : null}
       {look.hairdo === "wuschel" ? (
         <>
           <mesh position={[0, 0.045, -0.015]} rotation={[-0.3, 0, 0]} scale={[1.02, 1.06, 0.98]} castShadow><sphereGeometry args={[0.28, 32, 18, 0, Math.PI * 2, 0, Math.PI * 0.46]} /><meshStandardMaterial color={look.hair} roughness={1} side={2} /></mesh>
@@ -368,7 +370,7 @@ const reach = (shoulder: Vec3, hand: Vec3, side: number): {elbow: Vec3; wrist: V
 };
 
 /** Figur mit echter Kleidung, Händen und Arbeitsschuhen. Rund 1,85 hoch. */
-export const Folk = ({look, position = [0, 0, 0], rotation = 0, face = "ruhig", talk = 0, eyes = [0, 0], head = [0, 0, 0], lean = [0, 0], left = [-0.36, 0.68, 0.1], right = [0.36, 0.68, 0.1], leftGrip = "faust", rightGrip = "faust", leftItem, rightItem, walk, sitting = false, wink, time = 0, children}: FolkProps) => {
+export const Folk = ({look, position = [0, 0, 0], rotation = 0, face = "ruhig", talk = 0, eyes = [0, 0], head = [0, 0, 0], lean = [0, 0], left = [-0.36, 0.68, 0.1], right = [0.36, 0.68, 0.1], leftGrip = "faust", rightGrip = "faust", leftItem, rightItem, headItem, walk, sitting = false, wink, time = 0, children}: FolkProps) => {
   const belly = look.belly ?? 0;
   const shirt = useCloth(look.shirt, look.shirtPattern);
   const pants = useCloth(look.trousers, look.outfit === "anzug" ? "glatt" : "dreck");
@@ -380,6 +382,7 @@ export const Folk = ({look, position = [0, 0, 0], rotation = 0, face = "ruhig", 
   const outer = (d: number): [number, number][] => body.map(([r, y]) => [r + d, y]);
   const suit = look.outfit === "anzug";
   const sporty = look.outfit === "trainingsanzug";
+  const bare = look.outfit === "nackt";
   const depth = 0.82 + belly * 0.16;
   const front = (r: number) => r * depth;
   return (
@@ -397,12 +400,12 @@ export const Folk = ({look, position = [0, 0, 0], rotation = 0, face = "ruhig", 
             <group key={s}>
               <Sleeve from={hip} to={knee} r1={0.118} r2={0.096} map={pants} />
               <Ball position={knee} radius={0.096} color={look.trousers} roughness={1} />
-              <Sleeve from={knee} to={ankle} r1={0.096} r2={0.088} map={pants} />
-              <Ball position={[ankle[0], y + 0.075, ankle[2] + 0.055]} radius={0.088} scale={[0.95, 0.78, 1.65]} color={suit ? "#15161A" : sporty ? "#FFFFFF" : "#8A5A33"} roughness={suit ? 0.15 : 0.9} />
-              <Box size={[0.165, 0.035, 0.3]} position={[ankle[0], y + 0.018, ankle[2] + 0.06]} color={suit ? "#15161A" : sporty ? "#16306E" : "#2E2620"} radius={0.016} />
+              {bare ? <Sleeve from={knee} to={ankle} r1={0.078} r2={0.06} color={skin} /> : <Sleeve from={knee} to={ankle} r1={0.096} r2={0.088} map={pants} />}
+              <Ball position={[ankle[0], y + 0.075, ankle[2] + 0.055]} radius={0.088} scale={[0.95, 0.78, 1.65]} color={bare ? skin : suit ? "#15161A" : sporty ? "#FFFFFF" : "#8A5A33"} roughness={suit ? 0.15 : 0.9} />
+              {bare ? null : <Box size={[0.165, 0.035, 0.3]} position={[ankle[0], y + 0.018, ankle[2] + 0.06]} color={suit ? "#15161A" : sporty ? "#16306E" : "#2E2620"} radius={0.016} />}
               {sporty ? <Ball position={[ankle[0], y + 0.085, ankle[2] + 0.12]} radius={0.096} scale={[1.02, 0.72, 0.75]} color="#16306E" /> : null}
               {sporty ? [-0.02, 0.02].map((z) => <group key={z}><Limb from={[hip[0] + s * 0.113, hip[1] - 0.02, z]} to={[knee[0] + s * 0.096, knee[1], knee[2] + z]} radius={0.01} color="#FFFFFF" /><Limb from={[knee[0] + s * 0.096, knee[1], knee[2] + z]} to={[ankle[0] + s * 0.088, ankle[1] + 0.06, ankle[2] + z]} radius={0.01} color="#FFFFFF" /></group>) : null}
-              {suit || sporty ? null : [0, 1, 2].map((i) => <Limb key={i} from={[ankle[0] - 0.035, y + 0.125 - i * 0.012, ankle[2] + 0.085 + i * 0.03]} to={[ankle[0] + 0.035, y + 0.125 - i * 0.012, ankle[2] + 0.085 + i * 0.03]} radius={0.007} color="#E8C98E" />)}
+              {suit || sporty || bare ? null : [0, 1, 2].map((i) => <Limb key={i} from={[ankle[0] - 0.035, y + 0.125 - i * 0.012, ankle[2] + 0.085 + i * 0.03]} to={[ankle[0] + 0.035, y + 0.125 - i * 0.012, ankle[2] + 0.085 + i * 0.03]} radius={0.007} color="#E8C98E" />)}
             </group>
           );
         })}
@@ -485,7 +488,7 @@ export const Folk = ({look, position = [0, 0, 0], rotation = 0, face = "ruhig", 
                 </group>
               );
             })}
-            <group position={[0, 1.5, 0.03]} rotation={head}><Head look={look} face={face} talk={talk} eyes={eyes} time={time} wink={wink} /></group>
+            <group position={[0, 1.5, 0.03]} rotation={head}><Head look={look} face={face} talk={talk} eyes={eyes} time={time} wink={wink} />{headItem}</group>
             {children}
           </group>
         </group>
@@ -500,6 +503,7 @@ export const cast = {
   chef: {hair: "#8D857C", hairdo: "kranz", beard: "stoppeln", nose: 1.3, belly: 1.25, shirt: "#C2493B", shirtPattern: "karo", sleeves: "kurz", trousers: "#3B4250", outfit: "traeger", smokes: "zigarre"},
   kalle: {hair: "#3B2619", hairdo: "kappe", cap: "#D9471F", beard: "voll", nose: 1.15, belly: 0.9, shirt: "#5C6470", sleeves: "kurz", trousers: "#4A4A42", outfit: "weste", smokes: "kippe"},
   justin: {hair: "#E5B94E", hairdo: "wuschel", nose: 0.8, belly: -0.35, shirt: "#7A55B0", sleeves: "lang", trousers: "#2F3A4C", outfit: "hoodie"},
+  polizist: {hair: "#3A2A20", hairdo: "scheitel", beard: "stoppeln", nose: 1.1, belly: 0.5, shirt: "#2C4A7C", sleeves: "lang", trousers: "#1E2A44", outfit: "strick"},
   mayor: {hair: "#4A3A30", hairdo: "scheitel", nose: 1, belly: 0.7, shirt: "#23262E", sleeves: "lang", trousers: "#23262E", outfit: "anzug"},
 } satisfies Record<string, Look>;
 
@@ -513,3 +517,27 @@ export const Beer = ({tilt = 0, position = [0, 0, 0]}: {tilt?: number; position?
     <mesh position={[0, 0.02, 0.05]}><cylinderGeometry args={[0.0525, 0.0525, 0.035, 24]} /><meshStandardMaterial color="#C0202F" /></mesh>
   </group>
 );
+
+/** Schirmmütze, passt auch noch oben auf die Fellmütze. */
+export const PeakedCap = ({position = [0, 0.4, -0.02], color = "#1B2440", badge = "#F2C230"}: {position?: Vec3; color?: string; badge?: string}) => (
+  <group position={position} rotation={[0.06, 0, -0.1]}>
+    <mesh position={[0, 0.05, 0]} castShadow><cylinderGeometry args={[0.2, 0.2, 0.09, 32]} /><meshStandardMaterial color={color} roughness={0.7} /></mesh>
+    <mesh position={[0, 0.12, -0.01]} rotation={[0.12, 0, 0]} castShadow><cylinderGeometry args={[0.28, 0.22, 0.09, 32]} /><meshStandardMaterial color="#FFFFFF" roughness={0.8} /></mesh>
+    <Ball position={[0, 0.015, 0.17]} radius={0.17} scale={[1, 0.1, 0.8]} color="#0F1422" roughness={0.15} />
+    <Ball position={[0, 0.08, 0.205]} radius={0.045} scale={[1.2, 1, 0.3]} color={badge} roughness={0.2} />
+  </group>
+);
+
+/** Rüschenschürze mit Latz, gehört in den Oberkörper einer dicken Figur. */
+export const Apron = ({belly = 1.25, color = "#F7A8C4"}: {belly?: number; color?: string}) => {
+  const d = 0.82 + belly * 0.16;
+  const front = (0.25 + belly * 0.1) * d;
+  return (
+    <group>
+      <Turned points={[[0.26 + belly * 0.08, 0.62], [0.27 + belly * 0.1, 0.84], [0.255 + belly * 0.06, 1.0]]} color={color} depth={d} arc={1.9} />
+      <Turned points={[[0.25 + belly * 0.058, 1.0], [0.225 + belly * 0.01, 1.14]]} color={color} depth={d} arc={1.1} />
+      {Array.from({length: 11}, (_, i) => { const a = (i / 10 - 0.5) * 1.9; return <Ball key={i} position={[Math.sin(a) * (0.26 + belly * 0.08), 0.62, Math.cos(a) * (0.26 + belly * 0.08) * d]} radius={0.04} color="#FFFFFF" />; })}
+      <Ball position={[0, 0.98, front - 0.02]} radius={0.03} color="#FFFFFF" />
+    </group>
+  );
+};

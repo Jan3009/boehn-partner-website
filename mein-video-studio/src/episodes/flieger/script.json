@@ -1,0 +1,99 @@
+{
+  "title": "Der Billigflieger",
+  "look": "neu",
+  "voice": {
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "cast": {
+      "oleg": "v9e5F9pKWRDItizJqtVi",
+      "chef": "SOYHLrjzK2X1ezoPC6cr",
+      "boleg": "pqHfZKP75CvOlQylNhV4",
+      "justin": "bIHbv24MWmeRgasZH58o",
+      "kalle": "N2lVS1w4EtoT3dr4eOWO",
+      "erzaehler": "TX3LPaxmHKxFdv7VOQHJ"
+    },
+    "lead": 0.15,
+    "tail": 2.6
+  },
+  "highlights": [
+    "eigentlich",
+    "blyat",
+    "Blyat",
+    "du",
+    "neun",
+    "extra",
+    "Sackkratzer",
+    "Sau",
+    "Mahlzeit",
+    "kotzen",
+    "Tüte",
+    "Flugschein",
+    "Angelschein",
+    "abgefallen",
+    "Sprit",
+    "Notbremse",
+    "Haus",
+    "Arschgesicht",
+    "Wohnzimmer",
+    "Koffer",
+    "Mallorca"
+  ],
+  "captions": {
+    "blyat": "bly*t",
+    "Blyat": "Bly*t",
+    "Sackkratzer": "S*ckkratzer",
+    "Arschgesicht": "A*schgesicht"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "{boleg} [screaming] Wer fliegt hier eigentlich?! {pause 0.2} {oleg} [strong Russian accent] [deadpan] Oh, blyat. Ich dachte, du. {pause 0.5}"
+    },
+    {
+      "id": "kapitaen",
+      "text": "{erzaehler} [deadpan] Eine Stunde vorher. {oleg} [strong Russian accent] [announcing, bored] Hier ist Kapitän. Flug kostet neun Euro. Landung kostet extra. {pause 0.4}"
+    },
+    {
+      "id": "sitz",
+      "text": "{boleg} [angry] Wo ist mein Sitz?! {chef} [shouting] Nicht gebucht, du geiziger Sackkratzer! {pause 0.3}"
+    },
+    {
+      "id": "fenster",
+      "text": "{boleg} [shouting] Hier zieht's wie Sau! {chef} [calm] Fenster kostet auch extra. {pause 0.5}"
+    },
+    {
+      "id": "grill",
+      "text": "{kalle} [bored] Mahlzeit! {pause 1.1}"
+    },
+    {
+      "id": "tuete",
+      "text": "{boleg} [nauseous] Ich muss kotzen! {chef} [friendly] Mit Tüte fünf Euro. Ohne Tüte zehn. {pause 0.5}"
+    },
+    {
+      "id": "schein",
+      "text": "{boleg} [suspicious] Hast du überhaupt einen Flugschein?! {pause 0.1} {oleg} [strong Russian accent] [proud] Nein. Aber Angelschein. {pause 0.6}"
+    },
+    {
+      "id": "motor",
+      "text": "{justin} [panicked, shouting] Chef! Der Motor ist abgefallen! {chef} [cheerful] Geil! Spart Sprit. {pause 0.4}"
+    },
+    {
+      "id": "bremse",
+      "text": "{oleg} [strong Russian accent] [calm] Ganz ruhig. Ich ziehe Notbremse. {pause 1.1}"
+    },
+    {
+      "id": "sturz",
+      "text": "{oleg} [strong Russian accent] [screaming] Blyat! {pause 2.9}"
+    },
+    {
+      "id": "haus",
+      "text": "{boleg} [furious] Das ist mein Haus, du Arschgesicht! {pause 0.2} {oleg} [strong Russian accent] [cheerful] Bitte schön. Direktflug bis Wohnzimmer. {pause 0.4}"
+    },
+    {
+      "id": "koffer",
+      "text": "{boleg} [angry] Und wo ist mein Koffer?! {pause 0.4} {oleg} [strong Russian accent] [deadpan] Koffer ist auf Mallorca."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "title": "Oleg ist Fahrlehrer",
+  "look": "neu",
+  "voice": {
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "cast": {
+      "oleg": "v9e5F9pKWRDItizJqtVi",
+      "chef": "SOYHLrjzK2X1ezoPC6cr",
+      "boleg": "pqHfZKP75CvOlQylNhV4",
+      "kalle": "N2lVS1w4EtoT3dr4eOWO",
+      "erzaehler": "TX3LPaxmHKxFdv7VOQHJ",
+      "navi": "FGY2WhTYpPnrIDTdsKH5",
+      "pruefer": "cjVigY5qzO86Huf0OWal"
+    },
+    "lead": 0.15,
+    "tail": 2.4
+  },
+  "highlights": [
+    "Zug",
+    "blyat",
+    "Blyat",
+    "links",
+    "Fahrlehrer",
+    "gestern",
+    "Bremse",
+    "verkauft",
+    "Stopp",
+    "Vorschlag",
+    "Rot",
+    "Dunkelgrün",
+    "Mahlzeit",
+    "wenden",
+    "Vollidioten",
+    "Abkürzung",
+    "Führerschein",
+    "Blaulichtbirne",
+    "Tunnel",
+    "Cabrio",
+    "Bestanden",
+    "keinen"
+  ],
+  "captions": {
+    "blyat": "bly*t",
+    "Blyat": "Bly*t",
+    "Paragrafenfurz": "Paragrafenf*rz"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "{pruefer} [screaming] Fahren Sie sofort von diesem Zug runter! {pause 0.15} {oleg} [strong Russian accent] [deadpan] Oh, blyat. Rechts vor links. {pause 0.5}"
+    },
+    {
+      "id": "lehrer",
+      "text": "{erzaehler} [deadpan] Eine Stunde vorher. {oleg} [strong Russian accent] [proud] Ich bin Fahrlehrer. Seit gestern. {pause 0.4}"
+    },
+    {
+      "id": "bremse",
+      "text": "{boleg} [panicked] Wo ist hier die Bremse?! {oleg} [strong Russian accent] [calm] Bremse habe ich verkauft. {pause 0.6}"
+    },
+    {
+      "id": "schild",
+      "text": "{pruefer} [strict] Was bedeutet dieses Schild? {boleg} [nervous] Stopp! {oleg} [strong Russian accent] [deadpan] Falsch. Ist Vorschlag. {pause 0.7}"
+    },
+    {
+      "id": "rot",
+      "text": "{pruefer} [screaming] Rot! Da ist Rot! {oleg} [strong Russian accent] [annoyed] Dunkelgrün, du Paragrafenfurz! {pause 0.5}"
+    },
+    {
+      "id": "kalle",
+      "text": "{kalle} [bored] Mahlzeit! {pause 1.0}"
+    },
+    {
+      "id": "navi",
+      "text": "{navi} [friendly, robotic] Bitte wenden, ihr Vollidioten. {pause 0.1} {oleg} [strong Russian accent] [excited] Abkürzung! {pause 2.0}"
+    },
+    {
+      "id": "polizei",
+      "text": "{chef} [shouting] Polizei! Führerschein! {pause 0.1} {oleg} [strong Russian accent] [annoyed] Machen wir doch gerade, du Blaulichtbirne! {pause 0.4}"
+    },
+    {
+      "id": "tunnel",
+      "text": "{boleg} [screaming] Tunnel! {pause 1.7} {oleg} [strong Russian accent] [pleased] Jetzt ist Cabrio. Kostet extra. {pause 0.5}"
+    },
+    {
+      "id": "parken",
+      "text": "{boleg} [screaming] Blyat! {pause 2.3}"
+    },
+    {
+      "id": "ende",
+      "text": "{pruefer} [exhausted, flat] Bestanden. {pause 0.6} {boleg} [surprised] Und was ist mit dem Fahrlehrer? {pause 0.2} {oleg} [strong Russian accent] [cheerful] Ich habe auch keinen."
+    }
+  ]
+}
