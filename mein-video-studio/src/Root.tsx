@@ -1,7 +1,6 @@
 import {Composition, Still} from "remotion";
 import {EPISODES, type EpisodeName} from "./episodes";
 import {Film} from "./Film";
-import {LookTest} from "./LookTest";
 import {Avatar} from "./Avatar";
 import {ProfileBackground} from "./ProfileBackground";
 import {FPS} from "./theme";
@@ -22,7 +21,6 @@ export const Root = () => (
         height={1920}
       />
     ))}
-    {[0, 1, 2].map((shot) => <Still key={shot} id={`look-${shot + 1}`} component={LookTest} defaultProps={{shot}} width={1080} height={1920} />)}
     <Still id="profilbild" component={Avatar} width={1080} height={1080} />
     <Still id="hintergrund-hoch" component={ProfileBackground} width={1080} height={1920} />
     <Still id="hintergrund-quer" component={ProfileBackground} width={1920} height={1080} />

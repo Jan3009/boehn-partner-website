@@ -23,9 +23,13 @@ import {SCENES as bauScenes} from "./bau/scenes";
 import bauScript from "./bau/script.json";
 import {SCENES as hausnummerScenes} from "./hausnummer/scenes";
 import hausnummerScript from "./hausnummer/script.json";
+import {SCENES as brueckeScenes} from "./bruecke/scenes";
+import brueckeScript from "./bruecke/script.json";
 
 export type Episode = {
   script: {
+    /** „neu“ schaltet Tageslicht mit weichen Schatten ein. */
+    look?: string;
     highlights: string[];
     /** Abweichende Schreibweise im Untertitel, zum Beispiel mit Sternchen. */
     captions: Record<string, string>;
@@ -50,6 +54,7 @@ export const EPISODES = {
   parken: {script: parkenScript, scenes: parkenScenes},
   bau: {script: bauScript, scenes: bauScenes},
   hausnummer: {script: hausnummerScript, scenes: hausnummerScenes},
+  bruecke: {script: brueckeScript, scenes: brueckeScenes},
 } satisfies Record<string, Episode>;
 
 export type EpisodeName = keyof typeof EPISODES;

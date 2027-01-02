@@ -6,6 +6,7 @@ import {Captions, NameTag} from "./Captions";
 import {type EpisodeName, getEpisode} from "./episodes";
 import type {Shot} from "./scene-tools";
 import {colors, fonts} from "./theme";
+import {Daylight} from "./three/Land";
 import {plain, type TimedScene, wordTime} from "./timeline";
 
 export type FilmProps = {episode: EpisodeName; scenes: TimedScene[]};
@@ -35,6 +36,25 @@ const Camera = ({shot, time, punch}: {shot: Shot; time: number; punch: number}) 
   camera.updateProjectionMatrix();
   return null;
 };
+
+const ClassicLight = () => (
+  <>
+    <hemisphereLight args={["#DDF1FF", "#B98B5E", 1.5]} />
+    <directionalLight
+      position={[2.2, 4.6, 5]}
+      intensity={2.6}
+      color="#FFF1DC"
+      castShadow
+      shadow-mapSize={[2048, 2048]}
+      shadow-camera-left={-4}
+      shadow-camera-right={4}
+      shadow-camera-top={4}
+      shadow-camera-bottom={-4}
+      shadow-bias={-0.0005}
+      shadow-normalBias={0.03}
+    />
+  </>
+);
 
 const SpeedLines = ({time}: {time: number}) => {
   // Alle drei Bilder neu gewürfelt, wie im Comic.
@@ -85,23 +105,10 @@ export const Film = ({episode, scenes}: FilmProps) => {
   const shot = shots[scene.id](time - scene.voiceStart, (word, n) => wordTime(scene, word, n));
   const punch = punchAt(scene, time, script.highlights);
   return (
-    <AbsoluteFill style={{background: shot.sky ?? "linear-gradient(#5DB7EA, #CDEBFA)"}}>
-      <ThreeCanvas width={width} height={height} shadows camera={{near: 0.1, far: 60}}>
+    <AbsoluteFill style={{background: shot.sky ?? (script.look === "neu" ? "linear-gradient(#4F9FD8, #A9D3EC 55%, #E6F2F5)" : "linear-gradient(#5DB7EA, #CDEBFA)")}}>
+      <ThreeCanvas width={width} height={height} shadows camera={{near: 0.1, far: 80}}>
         <Camera shot={shot} time={time} punch={punch} />
-        <hemisphereLight args={["#DDF1FF", "#B98B5E", 1.5]} />
-        <directionalLight
-          position={[2.2, 4.6, 5]}
-          intensity={2.6}
-          color="#FFF1DC"
-          castShadow
-          shadow-mapSize={[2048, 2048]}
-          shadow-camera-left={-4}
-          shadow-camera-right={4}
-          shadow-camera-top={4}
-          shadow-camera-bottom={-4}
-          shadow-bias={-0.0005}
-          shadow-normalBias={0.03}
-        />
+        {script.look === "neu" ? <Daylight /> : <ClassicLight />}
         <group key={scene.id}>{shot.view}</group>
       </ThreeCanvas>
       {shot.lines ? <SpeedLines time={time} /> : null}

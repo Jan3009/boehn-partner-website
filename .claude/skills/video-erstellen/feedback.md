@@ -48,10 +48,16 @@ Rückmeldungen des Nutzers, die für jedes weitere Video gelten.
   jeder Ärger wird als Geschäft schöngeredet. Nur gegen Dummheit und Pfusch,
   eigene Sprüche statt übernommener.
 - Optik von „bau“ und „hausnummer“ kam nicht gut an. Neue Folgen nutzen
-  `src/three/Folk.tsx` und `src/three/Land.tsx` (Testbilder: `src/LookTest.tsx`),
+  `src/three/Folk.tsx`, `Land.tsx` und `Places.tsx` (im Skript `"look": "neu"`),
   vom Nutzer mit „Das ist besser“ bestätigt. Helme nur für Gags, keine
   Namensschilder, Untertitel nur weiß und gelb, weicher Rauch, volle Kulissen,
   und in jeder Einstellung bewegt sich etwas.
+- „Asozial, lustig und völlig übertrieben“, in jeder Folge: Bier, Rülpser,
+  derbe Beleidigungen, niemand benimmt sich.
+- Oleg ist Russe: Stimme Niko (`v9e5F9pKWRDItizJqtVi`) mit
+  `[strong Russian accent]`, Trainingsanzug, Fellmütze, Goldkette, oft ein Bier
+  in der Hand, lässt Artikel weg und sagt öfter „Blyat“ (Untertitel `Bly*t`).
+  Der Witz ist seine Ruhe im Chaos, keine plumpen Herkunftswitze.
 
 ## Ideen auf der Merkliste
 
