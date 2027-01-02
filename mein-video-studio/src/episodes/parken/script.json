@@ -1,0 +1,103 @@
+{
+  "title": "Nur schnell parken",
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3
+    },
+    "tail": 2.4
+  },
+  "highlights": [
+    "Scheiße",
+    "Parkplatz",
+    "letzte",
+    "blinkst",
+    "Zack",
+    "Bobbycar",
+    "Arschgeige",
+    "drauf",
+    "Monstertruck",
+    "Dampfwalze",
+    "platt",
+    "Pizza",
+    "meckert",
+    "Papierflieger",
+    "tschüss",
+    "Dom",
+    "rückwärts",
+    "Knack",
+    "Europa",
+    "Italien",
+    "Tooor",
+    "Oma",
+    "Rollator",
+    "Milch",
+    "Sonntag",
+    "zu"
+  ],
+  "captions": {
+    "Scheiße": "Schei*e",
+    "Arschgeige": "A*schgeige"
+  },
+  "scenes": [
+    {
+      "id": "krieg",
+      "text": "[shouting] Scheiße, Boleg rammt dich mit einem Flugzeugträger! Mitten in der Stadt! Wegen einem Parkplatz!"
+    },
+    {
+      "id": "luecke",
+      "text": "[deadpan] Zehn Minuten vorher. [excited] Die letzte Parklücke. [whispers] Du blinkst."
+    },
+    {
+      "id": "bobbycar",
+      "text": "[shouting] Zack! [excited] Boleg steht drin. [laughs] Mit einem Bobbycar!"
+    },
+    {
+      "id": "drauf",
+      "text": "[angry] Das ist meine Lücke, du Arschgeige! [shouting] Du parkst einfach auf ihm drauf!"
+    },
+    {
+      "id": "monster",
+      "text": "[excited] Boleg kommt wieder. Mit einem Monstertruck. [shouting] Und parkt auf dir!"
+    },
+    {
+      "id": "walze",
+      "text": "[angry] Du holst die Dampfwalze. [excited] Boleg ist platt wie eine Pizza. [deadpan] Und meckert weiter!"
+    },
+    {
+      "id": "flieger",
+      "text": "[excited] Du faltest ihn zum Papierflieger. [shouting] Und tschüss!",
+      "pause": 0.9
+    },
+    {
+      "id": "zurueck",
+      "text": "[excited] Er kommt zurück. [shouting] Mit dem Flugzeugträger!",
+      "pause": 1.0
+    },
+    {
+      "id": "dom",
+      "text": "[angry] Du holst den Kölner Dom. [shouting] Und parkst rückwärts ein!",
+      "pause": 0.7
+    },
+    {
+      "id": "europa",
+      "text": "[shouting] Ihr schiebt. Ihr drückt. Knack! Europa bricht ab!"
+    },
+    {
+      "id": "tor",
+      "text": "[shouting] Italien tritt Sizilien direkt ins Tor. Tooor!",
+      "pause": 0.7
+    },
+    {
+      "id": "oma",
+      "text": "[excited] Endlich ist die Lücke frei. [deadpan] Da kommt eine Oma. Mit dem Rollator. Und parkt ein.",
+      "pause": 1.1
+    },
+    {
+      "id": "sonntag",
+      "text": "[whispers] Und du? Du wolltest nur Milch kaufen. [deadpan] Es ist Sonntag. [shouting] Alles zu!"
+    }
+  ]
+}
