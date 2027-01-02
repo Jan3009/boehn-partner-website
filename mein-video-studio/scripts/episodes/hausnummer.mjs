@@ -1,6 +1,6 @@
 export default ({at, tap, plink, squeak, whoosh, smash, clink, cricket, coin, boom, rocket, glass, drop, squish, bell, drill, fizz, quack, tuba, trumpet, burp, beep}) => {
   // Trockene Stellen bleiben still: Geräusche nur zwischen den Sätzen.
-  smash(0);
+  smash(at("bett", "Justin", 0.45));
   boom(at("bett", "Bett", -0.02));
   burp(at("bett", "Bett", 0.7), 0.5);
   tap(at("vorher", "Drei", -0.1));
@@ -62,7 +62,7 @@ export default ({at, tap, plink, squeak, whoosh, smash, clink, cricket, coin, bo
   squish(dark + 1.5);
   bell(dark + 1.12);
 
-  drop(0, at("bett", "Warum"));
+  drop(at("bett", "Justin", 0.4), at("bett", "Warum"));
   drop(at("vorher", "Alles", 0, 3), at("kuehl", "Chef"));
   drop(at("neun", "Alles"), at("dose", "Ich"));
   return [
